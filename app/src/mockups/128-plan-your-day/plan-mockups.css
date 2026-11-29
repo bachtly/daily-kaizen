@@ -22,29 +22,12 @@
 .plan-badge.quiet { background: var(--surface); color: var(--muted); font-weight: 500; }
 .bell { flex: none; color: var(--muted); }
 
-.now-line { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 13px; font-weight: 600; color: var(--error); }
-.now-line::after { content: ''; flex: 1; height: 2px; background: var(--error); border-radius: 1px; }
-
 .plan-head-actions { display: flex; gap: 8px; align-items: center; flex: none; margin-top: 4px; }
 .pill-btn {
   min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--accent); background: var(--bg);
   color: var(--accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
 }
 .add-row { display: block; width: 100%; text-align: center; margin-top: 8px; font-weight: 600; }
-
-/* Hour grid (Q2 Option B) */
-.grid { position: relative; margin-top: 8px; }
-.grid .hour { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
-.grid .hour span { position: absolute; top: -9px; left: 0; width: 40px; font-size: 12px; color: var(--muted); background: var(--bg); font-variant-numeric: tabular-nums; }
-.grid .block {
-  position: absolute; left: 48px; right: 0; border-radius: 10px; padding: 4px 10px; overflow: hidden; text-align: left;
-  border: 1px solid var(--accent); background: var(--bg); color: var(--text); font: inherit; font-size: 14px; cursor: pointer;
-  display: flex; flex-direction: column; justify-content: flex-start;
-}
-.grid .block .when { font-size: 12px; color: var(--muted); }
-.grid .block.past { border-color: var(--neutral-bar); }
-.grid .block.next { border-width: 2px; }
-.grid .now { position: absolute; left: 40px; right: 0; height: 2px; background: var(--error); }
 
 /* Week plan tabs */
 .day-tabs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; margin: 14px 0 12px; }

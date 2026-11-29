@@ -10,18 +10,17 @@ import './plan-mockups.css';
 
 // Presentational mockups for #128. Mock data only; nothing here is wired to the app.
 
-type TabId = 'day' | 'plan' | 'week' | 'settings';
+type TabId = 'day' | 'plan' | 'settings';
 
 const tabIcons: Record<TabId, ReactNode> = {
   day: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
   plan: <><path d="M9 6h11M9 12h11M9 18h11" /><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" /></>,
-  week: <><rect x="4" y="5" width="16" height="15" rx="3" /><path d="M4 10h16M9 3v4M15 3v4" /></>,
   settings: <><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" /></>,
 };
-const tabLabels: Record<TabId, string> = { day: 'Day', plan: 'Plan', week: 'Week', settings: 'Settings' };
+const tabLabels: Record<TabId, string> = { day: 'Day', plan: 'Plan', settings: 'Settings' };
 
-/** The app's phone frame with a configurable tab bar (3 tabs today, 4 with a Plan tab). */
-export function MockPhone({ children, tabs = ['day', 'week', 'settings'], current, overlay, fab = true }: {
+/** The app's phone frame with the new tab bar: Day, Plan, Settings. Week moved behind an icon on the Day view. */
+export function MockPhone({ children, tabs = ['day', 'plan', 'settings'], current, overlay, fab = true }: {
   children: ReactNode; tabs?: TabId[]; current?: TabId; overlay?: ReactNode; fab?: boolean;
 }) {
   return (
@@ -108,22 +107,24 @@ function WeekStrip({ current, days = allDays, futureOpen }: { current: Weekday; 
   );
 }
 
+const Chevron = ({ left }: { left?: boolean }) => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={left ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
+  </svg>
+);
+
+/** The "analysis" icon: a small bar chart. It replaces the Week tab. */
+const ChartIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 20h16M7 16v-4M12 16V7M17 16v-7" />
+  </svg>
+);
+
 /**
- * Q1 Option A: the plan lives in the Day view. Past hours show what was logged, and a missed block offers
- * Log as planned; from now on the day shows what is planned. Future days in the strip open to plan.
+ * Q1 Option B, picked: the Day view stays log-only. The Week tab is gone from the tab bar; the Week page
+ * opens from the analysis icon at the top right, next to the week arrows.
  */
-export function DayWithPlan({ blocks, logged = loggedToday, now = NOW, connection = 'online', empty }: {
-  blocks: PlanBlock[]; logged?: LoggedEntry[]; now?: string; connection?: Connection; empty?: boolean;
-}) {
-  type Item = { at: number; node: ReactNode };
-  const items: Item[] = [
-    ...logged.map((e) => ({ at: mins(e.start), node: <EntryLine key={e.id} e={e} /> })),
-    ...blocks.flatMap((b) => {
-      const s = stateOf(b, blocks, logged, now);
-      return s === 'done' ? [] : [{ at: mins(b.start), node: <PlanRow key={b.id} block={b} state={s} now={now} logAsPlanned={connection === 'online'} /> }];
-    }),
-    { at: mins(now) + 0.5, node: <div key="now" className="now-line" role="separator" aria-label={`Now ${now}`}>Now {now}</div> },
-  ].sort((a, b) => a.at - b.at);
+export function DayLogOnly({ logged = loggedToday, connection = 'online' }: { logged?: LoggedEntry[]; connection?: Connection }) {
   return (
     <MockPhone current="day">
       <ConnectionBanner state={connection} refreshedAt="10:20" />
@@ -132,81 +133,74 @@ export function DayWithPlan({ blocks, logged = loggedToday, now = NOW, connectio
           <h1>Today</h1>
           <p className="sub">{TODAY_LABEL} · week of Nov 30–Dec 6</p>
         </div>
-        <div className="plan-head-actions"><button className="pill-btn">Week plan</button></div>
+        <div className="wnav" role="group" aria-label="Week">
+          <button className="icon-btn" aria-label="Week review"><ChartIcon /></button>
+          <button className="icon-btn" aria-label="Previous week"><Chevron left /></button>
+          <button className="icon-btn" aria-label="Next week" disabled><Chevron /></button>
+        </div>
       </header>
-      <WeekStrip current="Mon" futureOpen />
-      <div className="day-sum"><span>Logged 1h 20m · Planned {empty ? '0m' : '8h 15m'}</span></div>
-      <section className="day-list" aria-label="Today: logged and planned">
-        {empty ? (
-          <>
-            {logged.map((e) => <EntryLine key={e.id} e={e} />)}
-            <div className="empty">
-              No plan for Monday yet.
-              <div className="row-actions" style={{ justifyContent: 'center' }}>
-                <button className="secondary">Add a block</button>
-                <button className="secondary">Copy from another day</button>
-              </div>
-            </div>
-          </>
-        ) : items.map((i) => i.node)}
+      <WeekStrip current="Mon" />
+      <div className="day-sum"><span>Logged 1h 20m</span></div>
+      <section className="day-list" aria-label="Today: logged">
+        {logged.map((e) => <EntryLine key={e.id} e={e} />)}
       </section>
-      {!empty && <button className="link add-row" disabled={connection !== 'online'}>+ Add to today's plan</button>}
     </MockPhone>
   );
 }
 
-/** Today's plan as an agenda list (Q2 Option A) or an hour grid (Q2 Option B). */
-function PlanBody({ blocks, layout, now }: { blocks: PlanBlock[]; layout: 'list' | 'grid'; now: string }) {
-  if (layout === 'list') {
-    return (
-      <section aria-label="Plan for Monday">
-        {blocks.map((b) => {
-          const s = stateOf(b, blocks, loggedToday, now);
-          return <PlanRow key={b.id} block={b} state={s === 'missed' ? 'later' : s} now={now} />;
-        })}
-      </section>
-    );
-  }
-  // 112 px an hour, so a 15-minute block is still a 26 px tap target (axe target-size).
-  const from = 7 * 60, to = 18 * 60, px = 112 / 60;
+/** The Week page, opened from the analysis icon. Its content is unchanged; it gets a back link to the Day view. */
+export function WeekFromIcon() {
   return (
-    <section className="grid" aria-label="Plan for Monday" style={{ height: (to - from) * px + 12 }}>
-      {Array.from({ length: (to - from) / 60 + 1 }, (_, i) => (
-        <div key={i} className="hour" style={{ top: i * 60 * px + 8 }} aria-hidden="true"><span>{String(7 + i).padStart(2, '0')}:00</span></div>
-      ))}
-      {blocks.map((b) => {
-        const s = stateOf(b, blocks, loggedToday, now);
-        const h = Math.max((mins(b.end) - mins(b.start)) * px - 2, 26);
-        return (
-          <button
-            key={b.id} className={`block${s === 'done' || s === 'missed' ? ' past' : ''}${s === 'next' ? ' next' : ''}`}
-            style={{ top: (mins(b.start) - from) * px + 9, height: h }}
-            aria-label={`Edit planned ${b.text}, ${b.start}–${b.end}`}
-          >
-            <span className="text">{b.text}{s === 'next' ? ` · ${untilLabel(b.start, now)}` : ''}</span>
-            {h > 40 && <span className="when">{b.start}–{b.end}</span>}
-          </button>
-        );
-      })}
-      <div className="now" style={{ top: (mins(now) - from) * px + 8 }} role="separator" aria-label={`Now ${now}`} />
-    </section>
+    <MockPhone current="day" fab={false}>
+      <a className="install-back link" href="#" onClick={(e) => e.preventDefault()}>‹ Today</a>
+      <header className="day-head">
+        <div>
+          <h1>Week</h1>
+          <p className="sub">Nov 30–Dec 6</p>
+        </div>
+        <div className="wnav" role="group" aria-label="Choose week">
+          <button className="icon-btn" aria-label="Previous week"><Chevron left /></button>
+          <button className="icon-btn" aria-label="Next week" disabled><Chevron /></button>
+        </div>
+      </header>
+      <section className="panel" aria-label="Week review">
+        <p className="hint" style={{ marginTop: 0 }}>The Week page as today: chart, Insights cards and Review. Only the way in changes.</p>
+      </section>
+    </MockPhone>
   );
 }
 
-/** Q1 Option B: a fourth tab for the plan; the Day view stays log-only. */
-export function PlanTab({ blocks, layout = 'list', now = NOW }: { blocks: PlanBlock[]; layout?: 'list' | 'grid'; now?: string }) {
+/**
+ * The Plan tab (Q1 Option B) as an agenda list (Q2 Option A). The strip switches between this week's Plan days.
+ * A past block with nothing logged over it offers Log as planned.
+ */
+export function PlanTab({ blocks, now = NOW, connection = 'online' }: { blocks: PlanBlock[]; now?: string; connection?: Connection }) {
+  const online = connection === 'online';
   return (
-    <MockPhone tabs={['day', 'plan', 'week', 'settings']} current="plan">
+    <MockPhone current="plan" fab={false}>
+      <ConnectionBanner state={connection} refreshedAt="10:20" />
       <header className="day-head">
         <div>
           <h1>Plan</h1>
-          <p className="sub">Today, {TODAY_LABEL} · 8 blocks</p>
+          <p className="sub">Today, {TODAY_LABEL} · {blocks.length === 0 ? 'nothing planned' : `${blocks.length} blocks`}</p>
         </div>
         <div className="plan-head-actions"><button className="pill-btn">Week plan</button></div>
       </header>
       <WeekStrip current="Mon" days={defaultPlanDays} futureOpen />
-      <PlanBody blocks={blocks} layout={layout} now={now} />
-      <button className="link add-row">+ Add block</button>
+      {blocks.length === 0 ? (
+        <div className="empty">
+          No plan for Monday yet.
+          <div className="row-actions" style={{ justifyContent: 'center' }}>
+            <button className="secondary" disabled={!online}>Add a block</button>
+            <button className="secondary" disabled={!online}>Copy from another day</button>
+          </div>
+        </div>
+      ) : (
+        <section aria-label="Plan for Monday">
+          {blocks.map((b) => <PlanRow key={b.id} block={b} state={stateOf(b, blocks, loggedToday, now)} now={now} logAsPlanned={online} />)}
+        </section>
+      )}
+      {blocks.length > 0 && <button className="link add-row" disabled={!online}>{online ? '+ Add block' : 'Needs a connection'}</button>}
     </MockPhone>
   );
 }
@@ -217,8 +211,8 @@ export function WeekPlan({ day, blocks, days = defaultPlanDays, overlay }: {
 }) {
   const weekly = blocks.filter((b) => b.repeats === 'weekly');
   return (
-    <MockPhone current="day" overlay={overlay} fab={false}>
-      <a className="install-back link" href="#" onClick={(e) => e.preventDefault()}>‹ Today</a>
+    <MockPhone current="plan" overlay={overlay} fab={false}>
+      <a className="install-back link" href="#" onClick={(e) => e.preventDefault()}>‹ Plan</a>
       <h1 style={{ marginBottom: 0 }}>Week plan</h1>
       <p className="sub" style={{ fontSize: 14, color: 'var(--muted)', margin: '4px 0 0' }}>Repeats every week. Change one date from its day.</p>
       <div className="day-tabs" role="tablist" aria-label="Plan days" style={{ '--n': days.length } as CSSProperties}>
