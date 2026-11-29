@@ -1,6 +1,6 @@
 # Plan your day: design
 
-Status: proposed (revised with the owner's answers) · Issue: #128 · Date: 2026-11-29
+Status: approved · Issue: #128 · Date: 2026-11-29
 
 ## Context and scope
 
@@ -90,6 +90,19 @@ Accessibility: every block is a button with "Edit <text>, 09:00–11:00"; 44 pt 
 - The `notification-check` cron (`supabase/migrations/20261108000500_cron.sql:32`) moves from every 5 minutes to every minute, so a 5-minute heads-up isn't up to 5 minutes late. The claim is one indexed query; the function returns early when nothing is due.
 - No feature flag: one user, and an empty plan sends nothing.
 
+Slices (`docs/design/128-slices.json`):
+
+```mermaid
+graph LR
+  schema --> plan-data
+  schema --> heads-up-push
+  plan-data --> plan-settings
+  plan-data --> block-sheet
+  nav --> plan-tab
+  block-sheet --> plan-tab
+  plan-tab --> week-plan
+```
+
 ## Alternatives considered
 
 - **Local scheduled notifications** (Notification Triggers, `showTrigger`): would work offline, but Chrome ended development and Safari never shipped it. Rejected; server push works on iPhone and Android.
@@ -155,3 +168,4 @@ Queries: "time blocking day planner app comparison", "Structured app timeline UI
 ## Changes
 
 - 2026-11-29: Applied the owner's answers: Plan tab (Q1 B) with Week moved to an analysis icon on the Day view (new R8), agenda list (Q2 A), weekly plan with Copy (Q3), heads-ups ignore Quiet hours (Q4). The push opens `/plan`.
+- 2026-11-29: The owner approved the design and mockups. Added the slice breakdown graph.
