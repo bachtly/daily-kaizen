@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/8 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">2/8 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">5/106 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">54/106 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/8 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">2/8 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">5/105 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">54/105 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.2s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.8s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -653,7 +653,7 @@
       <div class="badges">
         <label for="c-0-mockups-128-plan-your-day-err" class="badge err as-toggle">API error</label>
         <label for="c-0-mockups-128-plan-your-day-info" class="badge info as-toggle">1 info</label>
-        <label for="c-0-mockups-128-plan-your-day-stories" class="badge ok as-toggle">18 stories</label>
+        <label for="c-0-mockups-128-plan-your-day-stories" class="badge ok as-toggle">17 stories</label>
         
         
       </div>
@@ -690,7 +690,7 @@
 ./src/mockups/128-plan-your-day/PlanMockups.stories.tsx:
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
 import type { ReactNode } from &#39;react&#39;;
-import { BlockSheet, CopySheet, DayWithPlan, HeadsUpPush, PlanTab, SettingsPlan, WeekPlan } from &#39;./PlanMockups&#39;;
+import { BlockSheet, CopySheet, DayLogOnly, HeadsUpPush, PlanTab, SettingsPlan, WeekFromIcon, WeekPlan } from &#39;./PlanMockups&#39;;
 import { mondayPlan, tuesdayPlan } from &#39;./plan.mocks&#39;;
 
 // #128 Plan your day: mockups for the design review. Mock data only. Today is Mon 30 Nov 2026, 10:35.
@@ -701,8 +701,8 @@ const meta = {
     docs: {
       description: {
         component:
-          &#39;Design mockups for #128 (docs/design/128-plan-your-day.md). Q1 Where the plan lives: Option A (Day view) vs Option B (Plan tab). &#39; +
-          &#39;Q2 Layout: Option A (agenda list) vs Option B (hour grid). The other stories show the screens either way.&#39;,
+          &#39;Design mockups for #128 (docs/design/128-plan-your-day.md), with the owner\&#39;s picks: the plan has its own Plan tab (Q1 B) &#39; +
+          &#39;as an agenda list (Q2 A). The tab bar is Day, Plan, Settings; the Week page opens from an analysis icon on the Day view.&#39;,
       },
     },
   },
@@ -712,31 +712,24 @@ type Story = StoryObj&lt;typeof meta&gt;;
 
 const standup = mondayPlan.find((b) =&gt; b.id === &#39;p3&#39;)!;
 
-// ---- Q1: where the plan lives ----
-export const Q1OptionADayView: Story = {
-  name: &#39;Q1 Option A Plan in the Day view&#39;,
-  render: () =&gt; &lt;DayWithPlan blocks={mondayPlan} /&gt;,
-  parameters: { docs: { description: { story: &#39;Past hours show Entries; a missed block offers Log as planned. From the Now line on, the day shows its plan. The next block is marked.&#39; } } },
+// ---- Navigation: Day, Plan, Settings; Week behind the analysis icon ----
+export const DayView: Story = {
+  name: &#39;Day view: Week behind the analysis icon&#39;,
+  render: () =&gt; &lt;DayLogOnly /&gt;,
+  parameters: { docs: { description: { story: &#39;The Day view stays log-only. The bar-chart icon at the top right opens the Week page.&#39; } } },
 };
-export const Q1OptionBPlanTab: Story = {
-  name: &#39;Q1 Option B Own Plan tab&#39;,
+export const WeekPage: Story = { name: &#39;Week page: opened from the icon&#39;, render: () =&gt; &lt;WeekFromIcon /&gt; };
+
+// ---- Plan tab ----
+export const PlanToday: Story = {
+  name: &#39;Plan tab: today&#39;,
   render: () =&gt; &lt;PlanTab blocks={mondayPlan} /&gt;,
-  parameters: { docs: { description: { story: &#39;A fourth tab, Plan. The Day view stays as it is today (log only).&#39; } } },
+  parameters: { docs: { description: { story: &#39;Done blocks are struck through, a missed block offers Log as planned, the next block is marked &quot;in 10 min&quot;.&#39; } } },
 };
+export const PlanEmpty: Story = { name: &#39;Plan tab: no plan yet&#39;, render: () =&gt; &lt;PlanTab blocks={[]} /&gt; };
+export const PlanOffline: Story = { name: &#39;Plan tab: offline&#39;, render: () =&gt; &lt;PlanTab blocks={mondayPlan} connection=&quot;offline&quot; /&gt; };
 
-// ---- Q2: list or hour grid (shown in the Plan tab, same data) ----
-export const Q2OptionAList: Story = {
-  name: &#39;Q2 Option A Agenda list&#39;,
-  render: () =&gt; &lt;PlanTab blocks={mondayPlan} layout=&quot;list&quot; /&gt;,
-};
-export const Q2OptionBGrid: Story = {
-  name: &#39;Q2 Option B Hour grid&#39;,
-  render: () =&gt; &lt;PlanTab blocks={mondayPlan} layout=&quot;grid&quot; /&gt;,
-};
-
-// ---- Screens, either option ----
-export const DayEmpty: Story = { name: &#39;Day view: no plan yet&#39;, render: () =&gt; &lt;DayWithPlan blocks={[]} empty /&gt; };
-export const DayOffline: Story = { name: &#39;Day view: offline&#39;, render: () =&gt; &lt;DayWithPlan blocks={mondayPlan} connection=&quot;offline&quot; /&gt; };
+// ---- Sheets and the Week plan ----
 export const NewBlock: Story = { name: &#39;Block sheet: new block&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet /&gt;} /&gt; };
 export const EditBlock: Story = { name: &#39;Block sheet: edit, only this day or every Monday&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet block={standup} scope=&quot;day&quot; /&gt;} /&gt; };
 export const BlockTextEmpty: Story = { name: &#39;Block sheet: empty text refused&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet block={standup} error=&quot;text&quot; /&gt;} /&gt; };
@@ -746,6 +739,8 @@ export const WeekPlanTuesday: Story = { name: &#39;Week plan: Tuesday&#39;, rend
 export const WeekPlanEmpty: Story = { name: &#39;Week plan: empty day&#39;, render: () =&gt; &lt;WeekPlan day=&quot;Wed&quot; blocks={[]} /&gt; };
 export const WeekPlanSaturday: Story = { name: &#39;Week plan: Saturday on&#39;, render: () =&gt; &lt;WeekPlan day=&quot;Sat&quot; blocks={[]} days={[&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;]} /&gt; };
 export const CopyDays: Story = { name: &#39;Week plan: copy Monday to…&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;CopySheet from=&quot;Mon&quot; /&gt;} /&gt; };
+
+// ---- Settings and push ----
 export const SettingsPlanPanel: Story = { name: &#39;Settings: Plan days and Heads-up&#39;, render: () =&gt; &lt;SettingsPlan /&gt; };
 export const SettingsHeadsUpOff: Story = { name: &#39;Settings: Heads-up off, Saturday on&#39;, render: () =&gt; &lt;SettingsPlan days={[&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;]} lead={0} /&gt; };
 export const Push: Story = { name: &#39;Heads-up push (lock screen)&#39;, render: () =&gt; &lt;HeadsUpPush /&gt; };
@@ -774,68 +769,67 @@ function WeekPlanOverlay({ sheet }: { sheet: ReactNode }) {
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { BlockSheet, CopySheet, DayWithPlan, HeadsUpPush, PlanTab, SettingsPlan, WeekPlan } from 'app';</code></pre>
+                <pre><code>import {
+  BlockSheet,
+  CopySheet,
+  DayLogOnly,
+  HeadsUpPush,
+  PlanTab,
+  SettingsPlan,
+  WeekFromIcon,
+  WeekPlan,
+} from 'app';</code></pre>
               </div>
           
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Q1 Option A Plan in the Day view</span>
+                <span class="ex-name">Day view: Week behind the analysis icon</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const Q1OptionADayView = () =&gt; &lt;DayWithPlan blocks={mondayPlan} /&gt;;</code></pre>
+              <pre><code>const DayView = () =&gt; &lt;DayLogOnly /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Q1 Option B Own Plan tab</span>
+                <span class="ex-name">Week page: opened from the icon</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const Q1OptionBPlanTab = () =&gt; &lt;PlanTab blocks={mondayPlan} /&gt;;</code></pre>
+              <pre><code>const WeekPage = () =&gt; &lt;WeekFromIcon /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Q2 Option A Agenda list</span>
+                <span class="ex-name">Plan tab: today</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const Q2OptionAList = () =&gt; &lt;PlanTab blocks={mondayPlan} layout=&quot;list&quot; /&gt;;</code></pre>
+              <pre><code>const PlanToday = () =&gt; &lt;PlanTab blocks={mondayPlan} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Q2 Option B Hour grid</span>
+                <span class="ex-name">Plan tab: no plan yet</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const Q2OptionBGrid = () =&gt; &lt;PlanTab blocks={mondayPlan} layout=&quot;grid&quot; /&gt;;</code></pre>
+              <pre><code>const PlanEmpty = () =&gt; &lt;PlanTab blocks={[]} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Day view: no plan yet</span>
+                <span class="ex-name">Plan tab: offline</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const DayEmpty = () =&gt; &lt;DayWithPlan blocks={[]} empty /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Day view: offline</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const DayOffline = () =&gt; &lt;DayWithPlan blocks={mondayPlan} connection=&quot;offline&quot; /&gt;;</code></pre>
+              <pre><code>const PlanOffline = () =&gt; &lt;PlanTab blocks={mondayPlan} connection=&quot;offline&quot; /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -4146,7 +4140,7 @@ import { LogFab } from './LogFab';</code></pre>
       <div class="badges">
         <label for="c-error-0-mockups-128-plan-your-day-err" class="badge err as-toggle">API error</label>
         <label for="c-error-0-mockups-128-plan-your-day-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-0-mockups-128-plan-your-day-stories" class="badge ok as-toggle">18 stories</label>
+        <label for="c-error-0-mockups-128-plan-your-day-stories" class="badge ok as-toggle">17 stories</label>
         
         
       </div>
@@ -4183,7 +4177,7 @@ import { LogFab } from './LogFab';</code></pre>
 ./src/mockups/128-plan-your-day/PlanMockups.stories.tsx:
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
 import type { ReactNode } from &#39;react&#39;;
-import { BlockSheet, CopySheet, DayWithPlan, HeadsUpPush, PlanTab, SettingsPlan, WeekPlan } from &#39;./PlanMockups&#39;;
+import { BlockSheet, CopySheet, DayLogOnly, HeadsUpPush, PlanTab, SettingsPlan, WeekFromIcon, WeekPlan } from &#39;./PlanMockups&#39;;
 import { mondayPlan, tuesdayPlan } from &#39;./plan.mocks&#39;;
 
 // #128 Plan your day: mockups for the design review. Mock data only. Today is Mon 30 Nov 2026, 10:35.
@@ -4194,8 +4188,8 @@ const meta = {
     docs: {
       description: {
         component:
-          &#39;Design mockups for #128 (docs/design/128-plan-your-day.md). Q1 Where the plan lives: Option A (Day view) vs Option B (Plan tab). &#39; +
-          &#39;Q2 Layout: Option A (agenda list) vs Option B (hour grid). The other stories show the screens either way.&#39;,
+          &#39;Design mockups for #128 (docs/design/128-plan-your-day.md), with the owner\&#39;s picks: the plan has its own Plan tab (Q1 B) &#39; +
+          &#39;as an agenda list (Q2 A). The tab bar is Day, Plan, Settings; the Week page opens from an analysis icon on the Day view.&#39;,
       },
     },
   },
@@ -4205,31 +4199,24 @@ type Story = StoryObj&lt;typeof meta&gt;;
 
 const standup = mondayPlan.find((b) =&gt; b.id === &#39;p3&#39;)!;
 
-// ---- Q1: where the plan lives ----
-export const Q1OptionADayView: Story = {
-  name: &#39;Q1 Option A Plan in the Day view&#39;,
-  render: () =&gt; &lt;DayWithPlan blocks={mondayPlan} /&gt;,
-  parameters: { docs: { description: { story: &#39;Past hours show Entries; a missed block offers Log as planned. From the Now line on, the day shows its plan. The next block is marked.&#39; } } },
+// ---- Navigation: Day, Plan, Settings; Week behind the analysis icon ----
+export const DayView: Story = {
+  name: &#39;Day view: Week behind the analysis icon&#39;,
+  render: () =&gt; &lt;DayLogOnly /&gt;,
+  parameters: { docs: { description: { story: &#39;The Day view stays log-only. The bar-chart icon at the top right opens the Week page.&#39; } } },
 };
-export const Q1OptionBPlanTab: Story = {
-  name: &#39;Q1 Option B Own Plan tab&#39;,
+export const WeekPage: Story = { name: &#39;Week page: opened from the icon&#39;, render: () =&gt; &lt;WeekFromIcon /&gt; };
+
+// ---- Plan tab ----
+export const PlanToday: Story = {
+  name: &#39;Plan tab: today&#39;,
   render: () =&gt; &lt;PlanTab blocks={mondayPlan} /&gt;,
-  parameters: { docs: { description: { story: &#39;A fourth tab, Plan. The Day view stays as it is today (log only).&#39; } } },
+  parameters: { docs: { description: { story: &#39;Done blocks are struck through, a missed block offers Log as planned, the next block is marked &quot;in 10 min&quot;.&#39; } } },
 };
+export const PlanEmpty: Story = { name: &#39;Plan tab: no plan yet&#39;, render: () =&gt; &lt;PlanTab blocks={[]} /&gt; };
+export const PlanOffline: Story = { name: &#39;Plan tab: offline&#39;, render: () =&gt; &lt;PlanTab blocks={mondayPlan} connection=&quot;offline&quot; /&gt; };
 
-// ---- Q2: list or hour grid (shown in the Plan tab, same data) ----
-export const Q2OptionAList: Story = {
-  name: &#39;Q2 Option A Agenda list&#39;,
-  render: () =&gt; &lt;PlanTab blocks={mondayPlan} layout=&quot;list&quot; /&gt;,
-};
-export const Q2OptionBGrid: Story = {
-  name: &#39;Q2 Option B Hour grid&#39;,
-  render: () =&gt; &lt;PlanTab blocks={mondayPlan} layout=&quot;grid&quot; /&gt;,
-};
-
-// ---- Screens, either option ----
-export const DayEmpty: Story = { name: &#39;Day view: no plan yet&#39;, render: () =&gt; &lt;DayWithPlan blocks={[]} empty /&gt; };
-export const DayOffline: Story = { name: &#39;Day view: offline&#39;, render: () =&gt; &lt;DayWithPlan blocks={mondayPlan} connection=&quot;offline&quot; /&gt; };
+// ---- Sheets and the Week plan ----
 export const NewBlock: Story = { name: &#39;Block sheet: new block&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet /&gt;} /&gt; };
 export const EditBlock: Story = { name: &#39;Block sheet: edit, only this day or every Monday&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet block={standup} scope=&quot;day&quot; /&gt;} /&gt; };
 export const BlockTextEmpty: Story = { name: &#39;Block sheet: empty text refused&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet block={standup} error=&quot;text&quot; /&gt;} /&gt; };
@@ -4239,6 +4226,8 @@ export const WeekPlanTuesday: Story = { name: &#39;Week plan: Tuesday&#39;, rend
 export const WeekPlanEmpty: Story = { name: &#39;Week plan: empty day&#39;, render: () =&gt; &lt;WeekPlan day=&quot;Wed&quot; blocks={[]} /&gt; };
 export const WeekPlanSaturday: Story = { name: &#39;Week plan: Saturday on&#39;, render: () =&gt; &lt;WeekPlan day=&quot;Sat&quot; blocks={[]} days={[&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;]} /&gt; };
 export const CopyDays: Story = { name: &#39;Week plan: copy Monday to…&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;CopySheet from=&quot;Mon&quot; /&gt;} /&gt; };
+
+// ---- Settings and push ----
 export const SettingsPlanPanel: Story = { name: &#39;Settings: Plan days and Heads-up&#39;, render: () =&gt; &lt;SettingsPlan /&gt; };
 export const SettingsHeadsUpOff: Story = { name: &#39;Settings: Heads-up off, Saturday on&#39;, render: () =&gt; &lt;SettingsPlan days={[&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;]} lead={0} /&gt; };
 export const Push: Story = { name: &#39;Heads-up push (lock screen)&#39;, render: () =&gt; &lt;HeadsUpPush /&gt; };
@@ -4267,68 +4256,67 @@ function WeekPlanOverlay({ sheet }: { sheet: ReactNode }) {
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { BlockSheet, CopySheet, DayWithPlan, HeadsUpPush, PlanTab, SettingsPlan, WeekPlan } from 'app';</code></pre>
+                <pre><code>import {
+  BlockSheet,
+  CopySheet,
+  DayLogOnly,
+  HeadsUpPush,
+  PlanTab,
+  SettingsPlan,
+  WeekFromIcon,
+  WeekPlan,
+} from 'app';</code></pre>
               </div>
           
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Q1 Option A Plan in the Day view</span>
+                <span class="ex-name">Day view: Week behind the analysis icon</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const Q1OptionADayView = () =&gt; &lt;DayWithPlan blocks={mondayPlan} /&gt;;</code></pre>
+              <pre><code>const DayView = () =&gt; &lt;DayLogOnly /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Q1 Option B Own Plan tab</span>
+                <span class="ex-name">Week page: opened from the icon</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const Q1OptionBPlanTab = () =&gt; &lt;PlanTab blocks={mondayPlan} /&gt;;</code></pre>
+              <pre><code>const WeekPage = () =&gt; &lt;WeekFromIcon /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Q2 Option A Agenda list</span>
+                <span class="ex-name">Plan tab: today</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const Q2OptionAList = () =&gt; &lt;PlanTab blocks={mondayPlan} layout=&quot;list&quot; /&gt;;</code></pre>
+              <pre><code>const PlanToday = () =&gt; &lt;PlanTab blocks={mondayPlan} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Q2 Option B Hour grid</span>
+                <span class="ex-name">Plan tab: no plan yet</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const Q2OptionBGrid = () =&gt; &lt;PlanTab blocks={mondayPlan} layout=&quot;grid&quot; /&gt;;</code></pre>
+              <pre><code>const PlanEmpty = () =&gt; &lt;PlanTab blocks={[]} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Day view: no plan yet</span>
+                <span class="ex-name">Plan tab: offline</span>
                 <span class="badge ok">story ok</span>
               </div>
               
               
-              <pre><code>const DayEmpty = () =&gt; &lt;DayWithPlan blocks={[]} empty /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Day view: offline</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const DayOffline = () =&gt; &lt;DayWithPlan blocks={mondayPlan} connection=&quot;offline&quot; /&gt;;</code></pre>
+              <pre><code>const PlanOffline = () =&gt; &lt;PlanTab blocks={mondayPlan} connection=&quot;offline&quot; /&gt;;</code></pre>
               
             </div>
             <div class="note ok">

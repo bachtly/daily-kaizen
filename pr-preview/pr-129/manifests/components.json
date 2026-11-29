@@ -8,38 +8,33 @@
       "jsDocTags": {},
       "error": {
         "name": "No component found",
-        "message": "We could not detect the component from your story file. Specify meta.component.\n   6 | // #128 Plan your day: mockups for the design review. Mock data only. Today is Mon 30 Nov 2026, 10:35.\n   7 |\n>  8 | const meta = {\n     | ^\n   9 |   title: 'Mockups/128 Plan your day',\n  10 |   parameters: {\n  11 |     docs: {\n\n./src/mockups/128-plan-your-day/PlanMockups.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport type { ReactNode } from 'react';\nimport { BlockSheet, CopySheet, DayWithPlan, HeadsUpPush, PlanTab, SettingsPlan, WeekPlan } from './PlanMockups';\nimport { mondayPlan, tuesdayPlan } from './plan.mocks';\n\n// #128 Plan your day: mockups for the design review. Mock data only. Today is Mon 30 Nov 2026, 10:35.\n\nconst meta = {\n  title: 'Mockups/128 Plan your day',\n  parameters: {\n    docs: {\n      description: {\n        component:\n          'Design mockups for #128 (docs/design/128-plan-your-day.md). Q1 Where the plan lives: Option A (Day view) vs Option B (Plan tab). ' +\n          'Q2 Layout: Option A (agenda list) vs Option B (hour grid). The other stories show the screens either way.',\n      },\n    },\n  },\n} satisfies Meta;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nconst standup = mondayPlan.find((b) => b.id === 'p3')!;\n\n// ---- Q1: where the plan lives ----\nexport const Q1OptionADayView: Story = {\n  name: 'Q1 Option A Plan in the Day view',\n  render: () => <DayWithPlan blocks={mondayPlan} />,\n  parameters: { docs: { description: { story: 'Past hours show Entries; a missed block offers Log as planned. From the Now line on, the day shows its plan. The next block is marked.' } } },\n};\nexport const Q1OptionBPlanTab: Story = {\n  name: 'Q1 Option B Own Plan tab',\n  render: () => <PlanTab blocks={mondayPlan} />,\n  parameters: { docs: { description: { story: 'A fourth tab, Plan. The Day view stays as it is today (log only).' } } },\n};\n\n// ---- Q2: list or hour grid (shown in the Plan tab, same data) ----\nexport const Q2OptionAList: Story = {\n  name: 'Q2 Option A Agenda list',\n  render: () => <PlanTab blocks={mondayPlan} layout=\"list\" />,\n};\nexport const Q2OptionBGrid: Story = {\n  name: 'Q2 Option B Hour grid',\n  render: () => <PlanTab blocks={mondayPlan} layout=\"grid\" />,\n};\n\n// ---- Screens, either option ----\nexport const DayEmpty: Story = { name: 'Day view: no plan yet', render: () => <DayWithPlan blocks={[]} empty /> };\nexport const DayOffline: Story = { name: 'Day view: offline', render: () => <DayWithPlan blocks={mondayPlan} connection=\"offline\" /> };\nexport const NewBlock: Story = { name: 'Block sheet: new block', render: () => <WeekPlanOverlay sheet={<BlockSheet />} /> };\nexport const EditBlock: Story = { name: 'Block sheet: edit, only this day or every Monday', render: () => <WeekPlanOverlay sheet={<BlockSheet block={standup} scope=\"day\" />} /> };\nexport const BlockTextEmpty: Story = { name: 'Block sheet: empty text refused', render: () => <WeekPlanOverlay sheet={<BlockSheet block={standup} error=\"text\" />} /> };\nexport const BlockEndBeforeStart: Story = { name: 'Block sheet: end before start refused', render: () => <WeekPlanOverlay sheet={<BlockSheet error=\"end\" />} /> };\nexport const WeekPlanMonday: Story = { name: 'Week plan: Monday', render: () => <WeekPlan day=\"Mon\" blocks={mondayPlan} /> };\nexport const WeekPlanTuesday: Story = { name: 'Week plan: Tuesday', render: () => <WeekPlan day=\"Tue\" blocks={tuesdayPlan} /> };\nexport const WeekPlanEmpty: Story = { name: 'Week plan: empty day', render: () => <WeekPlan day=\"Wed\" blocks={[]} /> };\nexport const WeekPlanSaturday: Story = { name: 'Week plan: Saturday on', render: () => <WeekPlan day=\"Sat\" blocks={[]} days={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']} /> };\nexport const CopyDays: Story = { name: 'Week plan: copy Monday to…', render: () => <WeekPlanOverlay sheet={<CopySheet from=\"Mon\" />} /> };\nexport const SettingsPlanPanel: Story = { name: 'Settings: Plan days and Heads-up', render: () => <SettingsPlan /> };\nexport const SettingsHeadsUpOff: Story = { name: 'Settings: Heads-up off, Saturday on', render: () => <SettingsPlan days={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']} lead={0} /> };\nexport const Push: Story = { name: 'Heads-up push (lock screen)', render: () => <HeadsUpPush /> };\n\nfunction WeekPlanOverlay({ sheet }: { sheet: ReactNode }) {\n  return <WeekPlan day=\"Mon\" blocks={mondayPlan} overlay={sheet} />;\n}\n"
+        "message": "We could not detect the component from your story file. Specify meta.component.\n   6 | // #128 Plan your day: mockups for the design review. Mock data only. Today is Mon 30 Nov 2026, 10:35.\n   7 |\n>  8 | const meta = {\n     | ^\n   9 |   title: 'Mockups/128 Plan your day',\n  10 |   parameters: {\n  11 |     docs: {\n\n./src/mockups/128-plan-your-day/PlanMockups.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport type { ReactNode } from 'react';\nimport { BlockSheet, CopySheet, DayLogOnly, HeadsUpPush, PlanTab, SettingsPlan, WeekFromIcon, WeekPlan } from './PlanMockups';\nimport { mondayPlan, tuesdayPlan } from './plan.mocks';\n\n// #128 Plan your day: mockups for the design review. Mock data only. Today is Mon 30 Nov 2026, 10:35.\n\nconst meta = {\n  title: 'Mockups/128 Plan your day',\n  parameters: {\n    docs: {\n      description: {\n        component:\n          'Design mockups for #128 (docs/design/128-plan-your-day.md), with the owner\\'s picks: the plan has its own Plan tab (Q1 B) ' +\n          'as an agenda list (Q2 A). The tab bar is Day, Plan, Settings; the Week page opens from an analysis icon on the Day view.',\n      },\n    },\n  },\n} satisfies Meta;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nconst standup = mondayPlan.find((b) => b.id === 'p3')!;\n\n// ---- Navigation: Day, Plan, Settings; Week behind the analysis icon ----\nexport const DayView: Story = {\n  name: 'Day view: Week behind the analysis icon',\n  render: () => <DayLogOnly />,\n  parameters: { docs: { description: { story: 'The Day view stays log-only. The bar-chart icon at the top right opens the Week page.' } } },\n};\nexport const WeekPage: Story = { name: 'Week page: opened from the icon', render: () => <WeekFromIcon /> };\n\n// ---- Plan tab ----\nexport const PlanToday: Story = {\n  name: 'Plan tab: today',\n  render: () => <PlanTab blocks={mondayPlan} />,\n  parameters: { docs: { description: { story: 'Done blocks are struck through, a missed block offers Log as planned, the next block is marked \"in 10 min\".' } } },\n};\nexport const PlanEmpty: Story = { name: 'Plan tab: no plan yet', render: () => <PlanTab blocks={[]} /> };\nexport const PlanOffline: Story = { name: 'Plan tab: offline', render: () => <PlanTab blocks={mondayPlan} connection=\"offline\" /> };\n\n// ---- Sheets and the Week plan ----\nexport const NewBlock: Story = { name: 'Block sheet: new block', render: () => <WeekPlanOverlay sheet={<BlockSheet />} /> };\nexport const EditBlock: Story = { name: 'Block sheet: edit, only this day or every Monday', render: () => <WeekPlanOverlay sheet={<BlockSheet block={standup} scope=\"day\" />} /> };\nexport const BlockTextEmpty: Story = { name: 'Block sheet: empty text refused', render: () => <WeekPlanOverlay sheet={<BlockSheet block={standup} error=\"text\" />} /> };\nexport const BlockEndBeforeStart: Story = { name: 'Block sheet: end before start refused', render: () => <WeekPlanOverlay sheet={<BlockSheet error=\"end\" />} /> };\nexport const WeekPlanMonday: Story = { name: 'Week plan: Monday', render: () => <WeekPlan day=\"Mon\" blocks={mondayPlan} /> };\nexport const WeekPlanTuesday: Story = { name: 'Week plan: Tuesday', render: () => <WeekPlan day=\"Tue\" blocks={tuesdayPlan} /> };\nexport const WeekPlanEmpty: Story = { name: 'Week plan: empty day', render: () => <WeekPlan day=\"Wed\" blocks={[]} /> };\nexport const WeekPlanSaturday: Story = { name: 'Week plan: Saturday on', render: () => <WeekPlan day=\"Sat\" blocks={[]} days={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']} /> };\nexport const CopyDays: Story = { name: 'Week plan: copy Monday to…', render: () => <WeekPlanOverlay sheet={<CopySheet from=\"Mon\" />} /> };\n\n// ---- Settings and push ----\nexport const SettingsPlanPanel: Story = { name: 'Settings: Plan days and Heads-up', render: () => <SettingsPlan /> };\nexport const SettingsHeadsUpOff: Story = { name: 'Settings: Heads-up off, Saturday on', render: () => <SettingsPlan days={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']} lead={0} /> };\nexport const Push: Story = { name: 'Heads-up push (lock screen)', render: () => <HeadsUpPush /> };\n\nfunction WeekPlanOverlay({ sheet }: { sheet: ReactNode }) {\n  return <WeekPlan day=\"Mon\" blocks={mondayPlan} overlay={sheet} />;\n}\n"
       },
       "stories": [
         {
-          "id": "mockups-128-plan-your-day--q-1-option-a-day-view",
-          "name": "Q1 Option A Plan in the Day view",
-          "snippet": "const Q1OptionADayView = () => <DayWithPlan blocks={mondayPlan} />;"
+          "id": "mockups-128-plan-your-day--day-view",
+          "name": "Day view: Week behind the analysis icon",
+          "snippet": "const DayView = () => <DayLogOnly />;"
         },
         {
-          "id": "mockups-128-plan-your-day--q-1-option-b-plan-tab",
-          "name": "Q1 Option B Own Plan tab",
-          "snippet": "const Q1OptionBPlanTab = () => <PlanTab blocks={mondayPlan} />;"
+          "id": "mockups-128-plan-your-day--week-page",
+          "name": "Week page: opened from the icon",
+          "snippet": "const WeekPage = () => <WeekFromIcon />;"
         },
         {
-          "id": "mockups-128-plan-your-day--q-2-option-a-list",
-          "name": "Q2 Option A Agenda list",
-          "snippet": "const Q2OptionAList = () => <PlanTab blocks={mondayPlan} layout=\"list\" />;"
+          "id": "mockups-128-plan-your-day--plan-today",
+          "name": "Plan tab: today",
+          "snippet": "const PlanToday = () => <PlanTab blocks={mondayPlan} />;"
         },
         {
-          "id": "mockups-128-plan-your-day--q-2-option-b-grid",
-          "name": "Q2 Option B Hour grid",
-          "snippet": "const Q2OptionBGrid = () => <PlanTab blocks={mondayPlan} layout=\"grid\" />;"
+          "id": "mockups-128-plan-your-day--plan-empty",
+          "name": "Plan tab: no plan yet",
+          "snippet": "const PlanEmpty = () => <PlanTab blocks={[]} />;"
         },
         {
-          "id": "mockups-128-plan-your-day--day-empty",
-          "name": "Day view: no plan yet",
-          "snippet": "const DayEmpty = () => <DayWithPlan blocks={[]} empty />;"
-        },
-        {
-          "id": "mockups-128-plan-your-day--day-offline",
-          "name": "Day view: offline",
-          "snippet": "const DayOffline = () => <DayWithPlan blocks={mondayPlan} connection=\"offline\" />;"
+          "id": "mockups-128-plan-your-day--plan-offline",
+          "name": "Plan tab: offline",
+          "snippet": "const PlanOffline = () => <PlanTab blocks={mondayPlan} connection=\"offline\" />;"
         },
         {
           "id": "mockups-128-plan-your-day--new-block",
@@ -102,7 +97,7 @@
           "snippet": "const Push = () => <HeadsUpPush />;"
         }
       ],
-      "import": "import { BlockSheet, CopySheet, DayWithPlan, HeadsUpPush, PlanTab, SettingsPlan, WeekPlan } from 'app';"
+      "import": "import {\n  BlockSheet,\n  CopySheet,\n  DayLogOnly,\n  HeadsUpPush,\n  PlanTab,\n  SettingsPlan,\n  WeekFromIcon,\n  WeekPlan,\n} from 'app';"
     },
     "screens-1-day": {
       "id": "screens-1-day",
@@ -5607,6 +5602,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 1217
+    "durationMs": 757
   }
 }
