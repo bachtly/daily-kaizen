@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router';
-import { useNavigate } from './nav';
+import { useInRouterContext } from 'react-router';
+import { Link, useNavigate } from './nav';
 import { coverage, dateOf, dayBounds, dayItems, loggedMs, shiftDate } from '../data/day';
 import type { ActivityRow, CategoryRow, EntryRow, SlotRow } from '../data/db';
 import type { Result } from '../data/request';
@@ -56,6 +57,11 @@ export type DayViewProps = {
   initialPickerId?: string;
 };
 
+const BarChart = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 20V11M12 20V4M19 20v-6" />
+  </svg>
+);
 const Chevron = ({ left }: { left?: boolean }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d={left ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
@@ -78,6 +84,7 @@ export function DayView({
   date, timeZone: tz, now, entries, known = entries, categories, activities = [], slots = [], refreshedAt, connection = 'online', load = 'ready',
   actions: liveActions, onPickDay, onRetry, initialSheet, initialText, initialEditId, initialPickerId,
 }: DayViewProps) {
+  const inRouter = useInRouterContext();
   const [sheet, setSheet] = useState<{ mode: SheetMode; opener: HTMLElement | null } | null>(
     initialSheet ? { mode: initialSheet, opener: null } : null,
   );
@@ -163,6 +170,9 @@ export function DayView({
         </div>
         <div className="wnav" role="group" aria-label="Choose week">
           {!isToday && <button className="today-btn" onClick={() => go(today)}>Today</button>}
+          {inRouter
+            ? <Link className="icon-btn" to="/week" aria-label="Week review"><BarChart /></Link>
+            : <a className="icon-btn" href="/week" aria-label="Week review"><BarChart /></a>}
           <button className="icon-btn" aria-label="Previous week" onClick={() => go(shiftDate(date, -7))}><Chevron left /></button>
           <button
             className="icon-btn" aria-label="Next week" disabled={monday >= lastMonday}

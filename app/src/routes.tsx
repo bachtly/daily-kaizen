@@ -5,6 +5,7 @@ import { browserEnv, openPush } from './data/push';
 import { mondayOf, weekBounds } from './data/week';
 import { DayScreen } from './ui/DayScreen';
 import { InstallScreen } from './ui/InstallScreen';
+import { PlanScreen } from './ui/PlanScreen';
 import { SettingsScreen } from './ui/SettingsScreen';
 import { SignInScreen } from './ui/SignInScreen';
 import { writes } from './ui/liveWrites';
@@ -53,6 +54,8 @@ export const routes: RouteObject[] = [
       { path: '/day/:date', element: <DayScreen /> },
       { path: '/week', element: <WeekScreen /> },
       { path: '/week/:monday', element: <WeekScreen isCurrentWeek={false} /> },
+      { path: '/plan', element: <PlanScreen /> },
+      { path: '/plan/:date', element: <PlanScreen /> },
       { path: '/settings', element: <SettingsScreen /> },
     ],
   },

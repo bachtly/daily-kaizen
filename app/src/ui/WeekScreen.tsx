@@ -120,6 +120,7 @@ export function WeekView({
   connection = 'online', load = 'ready', onPrev, onNext, onRetry, onReviewDone, actions, moveCounts = {}, fab, sheet,
   insights, summaries = [], settings = null, insightActions,
 }: WeekViewProps) {
+  const inRouter = useInRouterContext();
   const online = connection !== 'offline';
   const bounds = useMemo(() => weekBounds(monday, timeZone), [monday, timeZone]);
   const totals = useMemo(() => weekTotals(entries, bounds, now), [entries, bounds, now]);
@@ -134,10 +135,11 @@ export function WeekView({
   const acceptedHere = cards.find((c) => c.status === 'accepted');
 
   return (
-    <Phone tab="week" busy={load === 'loading'} fab={fab} overlay={sheet}>
+    <Phone tab="day" busy={load === 'loading'} fab={fab} overlay={sheet}>
       <ConnectionBanner state={connection} refreshedAt={refreshedLabel} />
       <header className="day-head">
         <div>
+          {inRouter ? <Link className="back-link" to="/">‹ Today</Link> : <a className="back-link" href="/">‹ Today</a>}
           <h1>Week</h1>
           <p className="sub">{weekRange(monday, timeZone)}</p>
         </div>
@@ -224,6 +226,13 @@ const MONDAY = /^\d{4}-\d\d-\d\d$/;
 export function WeekScreen(_props: { isCurrentWeek?: boolean }) {
   const { monday: param } = useParams();
   const navigate = useNavigate();
+  // Opened first in the history (the weekly review push): put the Day view under /week so back returns to it.
+  useEffect(() => {
+    if (window.history.state?.idx === 0 && window.location.pathname === '/week') {
+      navigate('/');
+      navigate('/week', { replace: false });
+    }
+  }, [navigate]);
   const tz = deviceZone();
   const [now, setNow] = useState(() => Date.now());
   const [online, setOnline] = useState(() => navigator.onLine);

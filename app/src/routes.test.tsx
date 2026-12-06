@@ -34,8 +34,9 @@ const at = (path: string) => {
 test.each([
   ['/', 'Day'],
   ['/day/2026-11-02', 'Day'],
-  ['/week', 'Week'],
-  ['/week/2026-11-02', 'Week'],
+  ['/week', 'Day'],
+  ['/week/2026-11-02', 'Day'],
+  ['/plan', 'Plan'],
   ['/settings', 'Settings'],
 ])('%s renders with the tab bar and marks the current tab', async (path, tab) => {
   at(path)
@@ -61,14 +62,15 @@ test('tab bar links point to the three destinations', async () => {
   at('/')
   await screen.findByRole('navigation', { name: 'Main' })
   const links = screen.getAllByRole('link').map((a) => a.getAttribute('href'))
-  expect(links).toEqual(['/', '/week', '/settings'])
+  expect(links.filter((h) => h !== '/week')).toEqual(['/', '/plan', '/settings'])
+  expect(screen.getByRole('link', { name: 'Week review' }).getAttribute('href')).toBe('/week')
 })
 
 test('switching tabs replaces the history entry, so Android back leaves the app', async () => {
   const router = at('/')
   await screen.findByRole('navigation', { name: 'Main' })
-  fireEvent.click(screen.getByRole('link', { name: 'Week' }))
-  await waitFor(() => expect(router.state.location.pathname).toBe('/week'))
+  fireEvent.click(screen.getByRole('link', { name: 'Plan' }))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/plan'))
   expect(router.state.historyAction).toBe('REPLACE')
 })
 
@@ -116,4 +118,20 @@ test('without a session nothing is refreshed', async () => {
   await waitFor(() => expect(router.state.location.pathname).toBe('/sign-in'))
   expect(onOpen).not.toHaveBeenCalled()
   expect(openPush).not.toHaveBeenCalled()
+})
+
+test('Week has a back link to Today', async () => {
+  const router = at('/week')
+  fireEvent.click(await screen.findByRole('link', { name: '‹ Today' }))
+  await waitFor(() => expect(router.state.location.pathname).toBe('/'))
+})
+
+test('a /week opened first in history gets the Day view underneath', async () => {
+  window.history.replaceState({ idx: 0 }, '', '/week')
+  const router = at('/week')
+  await waitFor(() => expect(router.state.historyAction).toBe('PUSH'))
+  expect(router.state.location.pathname).toBe('/week')
+  await act(() => router.navigate(-1))
+  expect(router.state.location.pathname).toBe('/')
+  window.history.replaceState(null, '', '/')
 })
