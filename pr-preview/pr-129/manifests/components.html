@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/11 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">2/11 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">5/120 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">62/120 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/10 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">1/10 info</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">5/103 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">62/103 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.9s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.2s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -636,327 +636,6 @@
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
       
-<article
-  id="mockups-128-plan-your-day"
-  class="card 
-  has-error
-  has-info
-  no-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="128Planyourday">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> 128Planyourday</h2>
-      <div class="badges">
-        <label for="c-0-mockups-128-plan-your-day-err" class="badge err as-toggle">API error</label>
-        <label for="c-0-mockups-128-plan-your-day-info" class="badge info as-toggle">1 info</label>
-        <label for="c-0-mockups-128-plan-your-day-stories" class="badge ok as-toggle">17 stories</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./src/mockups/128-plan-your-day/PlanMockups.stories.tsx">mockups-128-plan-your-day · ./src/mockups/128-plan-your-day/PlanMockups.stories.tsx</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-0-mockups-128-plan-your-day-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-0-mockups-128-plan-your-day-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-0-mockups-128-plan-your-day-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-   6 | // #128 Plan your day: mockups for the design review. Mock data only. Today is Mon 30 Nov 2026, 10:35.
-   7 |
-&gt;  8 | const meta = {
-     | ^
-   9 |   title: &#39;Mockups/128 Plan your day&#39;,
-  10 |   parameters: {
-  11 |     docs: {
-
-./src/mockups/128-plan-your-day/PlanMockups.stories.tsx:
-import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
-import type { ReactNode } from &#39;react&#39;;
-import { BlockSheet, CopySheet, DayLogOnly, HeadsUpPush, PlanTab, SettingsPlan, WeekFromIcon, WeekPlan } from &#39;./PlanMockups&#39;;
-import { mondayPlan, tuesdayPlan } from &#39;./plan.mocks&#39;;
-
-// #128 Plan your day: mockups for the design review. Mock data only. Today is Mon 30 Nov 2026, 10:35.
-
-const meta = {
-  title: &#39;Mockups/128 Plan your day&#39;,
-  parameters: {
-    docs: {
-      description: {
-        component:
-          &#39;Design mockups for #128 (docs/design/128-plan-your-day.md), with the owner\&#39;s picks: the plan has its own Plan tab (Q1 B) &#39; +
-          &#39;as an agenda list (Q2 A). The tab bar is Day, Plan, Settings; the Week page opens from an analysis icon on the Day view.&#39;,
-      },
-    },
-  },
-} satisfies Meta;
-export default meta;
-type Story = StoryObj&lt;typeof meta&gt;;
-
-const standup = mondayPlan.find((b) =&gt; b.id === &#39;p3&#39;)!;
-
-// ---- Navigation: Day, Plan, Settings; Week behind the analysis icon ----
-export const DayView: Story = {
-  name: &#39;Day view: Week behind the analysis icon&#39;,
-  render: () =&gt; &lt;DayLogOnly /&gt;,
-  parameters: { docs: { description: { story: &#39;The Day view stays log-only. The bar-chart icon at the top right opens the Week page.&#39; } } },
-};
-export const WeekPage: Story = { name: &#39;Week page: opened from the icon&#39;, render: () =&gt; &lt;WeekFromIcon /&gt; };
-
-// ---- Plan tab ----
-export const PlanToday: Story = {
-  name: &#39;Plan tab: today&#39;,
-  render: () =&gt; &lt;PlanTab blocks={mondayPlan} /&gt;,
-  parameters: { docs: { description: { story: &#39;Done blocks are struck through, a missed block offers Log as planned, the next block is marked &quot;in 10 min&quot;.&#39; } } },
-};
-export const PlanEmpty: Story = { name: &#39;Plan tab: no plan yet&#39;, render: () =&gt; &lt;PlanTab blocks={[]} /&gt; };
-export const PlanOffline: Story = { name: &#39;Plan tab: offline&#39;, render: () =&gt; &lt;PlanTab blocks={mondayPlan} connection=&quot;offline&quot; /&gt; };
-
-// ---- Sheets and the Week plan ----
-export const NewBlock: Story = { name: &#39;Block sheet: new block&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet /&gt;} /&gt; };
-export const EditBlock: Story = { name: &#39;Block sheet: edit, only this day or every Monday&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet block={standup} scope=&quot;day&quot; /&gt;} /&gt; };
-export const BlockTextEmpty: Story = { name: &#39;Block sheet: empty text refused&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet block={standup} error=&quot;text&quot; /&gt;} /&gt; };
-export const BlockEndBeforeStart: Story = { name: &#39;Block sheet: end before start refused&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet error=&quot;end&quot; /&gt;} /&gt; };
-export const WeekPlanMonday: Story = { name: &#39;Week plan: Monday&#39;, render: () =&gt; &lt;WeekPlan day=&quot;Mon&quot; blocks={mondayPlan} /&gt; };
-export const WeekPlanTuesday: Story = { name: &#39;Week plan: Tuesday&#39;, render: () =&gt; &lt;WeekPlan day=&quot;Tue&quot; blocks={tuesdayPlan} /&gt; };
-export const WeekPlanEmpty: Story = { name: &#39;Week plan: empty day&#39;, render: () =&gt; &lt;WeekPlan day=&quot;Wed&quot; blocks={[]} /&gt; };
-export const WeekPlanSaturday: Story = { name: &#39;Week plan: Saturday on&#39;, render: () =&gt; &lt;WeekPlan day=&quot;Sat&quot; blocks={[]} days={[&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;]} /&gt; };
-export const CopyDays: Story = { name: &#39;Week plan: copy Monday to…&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;CopySheet from=&quot;Mon&quot; /&gt;} /&gt; };
-
-// ---- Settings and push ----
-export const SettingsPlanPanel: Story = { name: &#39;Settings: Plan days and Heads-up&#39;, render: () =&gt; &lt;SettingsPlan /&gt; };
-export const SettingsHeadsUpOff: Story = { name: &#39;Settings: Heads-up off, Saturday on&#39;, render: () =&gt; &lt;SettingsPlan days={[&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;]} lead={0} /&gt; };
-export const Push: Story = { name: &#39;Heads-up push (lock screen)&#39;, render: () =&gt; &lt;HeadsUpPush /&gt; };
-
-function WeekPlanOverlay({ sheet }: { sheet: ReactNode }) {
-  return &lt;WeekPlan day=&quot;Mon&quot; blocks={mondayPlan} overlay={sheet} /&gt;;
-}
-</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-          
-          
-          <div class="note ok">
-                <div class="row">
-                  <span class="ex-name">Imports</span>
-                </div>
-                <pre><code>import {
-  BlockSheet,
-  CopySheet,
-  DayLogOnly,
-  HeadsUpPush,
-  PlanTab,
-  SettingsPlan,
-  WeekFromIcon,
-  WeekPlan,
-} from 'app';</code></pre>
-              </div>
-          
-          
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Day view: Week behind the analysis icon</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const DayView = () =&gt; &lt;DayLogOnly /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Week page: opened from the icon</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const WeekPage = () =&gt; &lt;WeekFromIcon /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Plan tab: today</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const PlanToday = () =&gt; &lt;PlanTab blocks={mondayPlan} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Plan tab: no plan yet</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const PlanEmpty = () =&gt; &lt;PlanTab blocks={[]} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Plan tab: offline</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const PlanOffline = () =&gt; &lt;PlanTab blocks={mondayPlan} connection=&quot;offline&quot; /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Block sheet: new block</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const NewBlock = () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet /&gt;} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Block sheet: edit, only this day or every Monday</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const EditBlock = () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet block={standup} scope=&quot;day&quot; /&gt;} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Block sheet: empty text refused</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const BlockTextEmpty = () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet block={standup} error=&quot;text&quot; /&gt;} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Block sheet: end before start refused</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const BlockEndBeforeStart = () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet error=&quot;end&quot; /&gt;} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Week plan: Monday</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const WeekPlanMonday = () =&gt; &lt;WeekPlan day=&quot;Mon&quot; blocks={mondayPlan} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Week plan: Tuesday</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const WeekPlanTuesday = () =&gt; &lt;WeekPlan day=&quot;Tue&quot; blocks={tuesdayPlan} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Week plan: empty day</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const WeekPlanEmpty = () =&gt; &lt;WeekPlan day=&quot;Wed&quot; blocks={[]} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Week plan: Saturday on</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const WeekPlanSaturday = () =&gt; &lt;WeekPlan day=&quot;Sat&quot; blocks={[]} days={[&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;]} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Week plan: copy Monday to…</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const CopyDays = () =&gt; &lt;WeekPlanOverlay sheet={&lt;CopySheet from=&quot;Mon&quot; /&gt;} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Settings: Plan days and Heads-up</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const SettingsPlanPanel = () =&gt; &lt;SettingsPlan /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Settings: Heads-up off, Saturday on</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const SettingsHeadsUpOff = () =&gt; &lt;SettingsPlan days={[&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;]} lead={0} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Heads-up push (lock screen)</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Push = () =&gt; &lt;HeadsUpPush /&gt;;</code></pre>
-              
-            </div>
-        </div>
-    
-    
-  </div>
-</article>
 <article
   id="screens-1-day"
   class="card 
@@ -972,9 +651,9 @@ function WeekPlanOverlay({ sheet }: { sheet: ReactNode }) {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DayView</h2>
       <div class="badges">
-        <label for="c-1-screens-1-day-props" class="badge ok as-toggle">18 prop types</label>
+        <label for="c-0-screens-1-day-props" class="badge ok as-toggle">18 prop types</label>
         
-        <label for="c-1-screens-1-day-stories" class="badge ok as-toggle">23 stories · 23 incomplete</label>
+        <label for="c-0-screens-1-day-stories" class="badge ok as-toggle">23 stories · 23 incomplete</label>
         
         
       </div>
@@ -989,10 +668,10 @@ Unlogged slots to Fill, inline edit and Tag, and a floating + to log now.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-1-screens-1-day-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-0-screens-1-day-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-1-screens-1-day-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-0-screens-1-day-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1707,9 +1386,9 @@ timeZone: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InstallHelp</h2>
       <div class="badges">
-        <label for="c-2-screens-5-add-to-home-screen-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-1-screens-5-add-to-home-screen-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-2-screens-5-add-to-home-screen-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-1-screens-5-add-to-home-screen-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -1723,10 +1402,10 @@ timeZone: string</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-2-screens-5-add-to-home-screen-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-1-screens-5-add-to-home-screen-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-2-screens-5-add-to-home-screen-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-1-screens-5-add-to-home-screen-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1818,9 +1497,9 @@ browser: &#39;ios-safari&#39; | &#39;ios-chrome&#39; | &#39;android-chrome&#39; 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PlanBlockSheet</h2>
       <div class="badges">
-        <label for="c-3-screens-plan-block-sheet-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-2-screens-plan-block-sheet-props" class="badge ok as-toggle">14 prop types</label>
         
-        <label for="c-3-screens-plan-block-sheet-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-2-screens-plan-block-sheet-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -1834,10 +1513,10 @@ browser: &#39;ios-safari&#39; | &#39;ios-chrome&#39; | &#39;android-chrome&#39; 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-3-screens-plan-block-sheet-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-2-screens-plan-block-sheet-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-3-screens-plan-block-sheet-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-2-screens-plan-block-sheet-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2017,9 +1696,9 @@ weekday?: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PlanView</h2>
       <div class="badges">
-        <label for="c-4-screens-plan-tab-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-3-screens-plan-tab-props" class="badge ok as-toggle">13 prop types</label>
         
-        <label for="c-4-screens-plan-tab-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        <label for="c-3-screens-plan-tab-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
         
         
       </div>
@@ -2033,10 +1712,10 @@ weekday?: number</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-4-screens-plan-tab-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-3-screens-plan-tab-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-4-screens-plan-tab-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-3-screens-plan-tab-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2204,9 +1883,9 @@ timeZone: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SettingsView</h2>
       <div class="badges">
-        <label for="c-5-screens-3-settings-props" class="badge ok as-toggle">33 prop types</label>
+        <label for="c-4-screens-3-settings-props" class="badge ok as-toggle">33 prop types</label>
         
-        <label for="c-5-screens-3-settings-stories" class="badge ok as-toggle">19 stories</label>
+        <label for="c-4-screens-3-settings-stories" class="badge ok as-toggle">19 stories</label>
         
         
       </div>
@@ -2220,10 +1899,10 @@ timeZone: string</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-5-screens-3-settings-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-4-screens-3-settings-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-5-screens-3-settings-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-4-screens-3-settings-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2579,9 +2258,9 @@ import { LogFab } from './LogFab';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SignInView</h2>
       <div class="badges">
-        <label for="c-6-screens-4-sign-in-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-5-screens-4-sign-in-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-6-screens-4-sign-in-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-5-screens-4-sign-in-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -2595,10 +2274,10 @@ import { LogFab } from './LogFab';</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-6-screens-4-sign-in-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-5-screens-4-sign-in-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-6-screens-4-sign-in-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-5-screens-4-sign-in-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2749,9 +2428,9 @@ step?: &#39;email&#39; | &#39;code&#39; = &#39;email&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Viewport</h2>
       <div class="badges">
-        <label for="c-7-checks-viewport-err" class="badge err as-toggle">API error</label>
-        <label for="c-7-checks-viewport-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-7-checks-viewport-stories" class="badge err as-toggle">5/5 story errors</label>
+        <label for="c-6-checks-viewport-err" class="badge err as-toggle">API error</label>
+        <label for="c-6-checks-viewport-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-6-checks-viewport-stories" class="badge err as-toggle">5/5 story errors</label>
         
         
       </div>
@@ -2763,9 +2442,9 @@ step?: &#39;email&#39; | &#39;code&#39; = &#39;email&#39;</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-7-checks-viewport-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-7-checks-viewport-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-7-checks-viewport-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-6-checks-viewport-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-6-checks-viewport-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-checks-viewport-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2975,9 +2654,9 @@ export const W430 = fits(430);
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> WeekPlanView</h2>
       <div class="badges">
-        <label for="c-8-screens-week-plan-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-7-screens-week-plan-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-8-screens-week-plan-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
+        <label for="c-7-screens-week-plan-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
         
         
       </div>
@@ -2991,10 +2670,10 @@ export const W430 = fits(430);
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-8-screens-week-plan-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-screens-week-plan-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-8-screens-week-plan-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-7-screens-week-plan-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3173,9 +2852,9 @@ timeZone?: string = &#39;UTC&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> WeekView</h2>
       <div class="badges">
-        <label for="c-9-screens-2-week-insights-props" class="badge ok as-toggle">25 prop types</label>
+        <label for="c-8-screens-2-week-insights-props" class="badge ok as-toggle">25 prop types</label>
         
-        <label for="c-9-screens-2-week-insights-stories" class="badge ok as-toggle">10 stories · 10 incomplete</label>
+        <label for="c-8-screens-2-week-insights-stories" class="badge ok as-toggle">10 stories · 10 incomplete</label>
         
         
       </div>
@@ -3189,10 +2868,10 @@ timeZone?: string = &#39;UTC&#39;</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-9-screens-2-week-insights-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-screens-2-week-insights-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-9-screens-2-week-insights-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-8-screens-2-week-insights-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3777,9 +3456,9 @@ import { LogFab } from './LogFab';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> WeekView</h2>
       <div class="badges">
-        <label for="c-10-screens-2-week-props" class="badge ok as-toggle">25 prop types</label>
+        <label for="c-9-screens-2-week-props" class="badge ok as-toggle">25 prop types</label>
         
-        <label for="c-10-screens-2-week-stories" class="badge ok as-toggle">21 stories · 21 incomplete</label>
+        <label for="c-9-screens-2-week-stories" class="badge ok as-toggle">21 stories · 21 incomplete</label>
         
         
       </div>
@@ -3793,10 +3472,10 @@ import { LogFab } from './LogFab';</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-10-screens-2-week-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-screens-2-week-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-10-screens-2-week-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-9-screens-2-week-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4735,330 +4414,9 @@ import { LogFab } from './LogFab';</code></pre>
           <label for="no-component-found-toggle" class="group-header">
             <span class="caret">▸</span>
             <span class="group-title">No component found</span>
-            <span class="group-count">2</span>
+            <span class="group-count">1</span>
           </label>
           <div class="group-cards">
-<article
-  
-  class="card 
-  has-error
-  has-info
-  no-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="128Planyourday">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> 128Planyourday</h2>
-      <div class="badges">
-        <label for="c-error-0-mockups-128-plan-your-day-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-0-mockups-128-plan-your-day-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-0-mockups-128-plan-your-day-stories" class="badge ok as-toggle">17 stories</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./src/mockups/128-plan-your-day/PlanMockups.stories.tsx">mockups-128-plan-your-day · ./src/mockups/128-plan-your-day/PlanMockups.stories.tsx</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-0-mockups-128-plan-your-day-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-0-mockups-128-plan-your-day-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-0-mockups-128-plan-your-day-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-   6 | // #128 Plan your day: mockups for the design review. Mock data only. Today is Mon 30 Nov 2026, 10:35.
-   7 |
-&gt;  8 | const meta = {
-     | ^
-   9 |   title: &#39;Mockups/128 Plan your day&#39;,
-  10 |   parameters: {
-  11 |     docs: {
-
-./src/mockups/128-plan-your-day/PlanMockups.stories.tsx:
-import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
-import type { ReactNode } from &#39;react&#39;;
-import { BlockSheet, CopySheet, DayLogOnly, HeadsUpPush, PlanTab, SettingsPlan, WeekFromIcon, WeekPlan } from &#39;./PlanMockups&#39;;
-import { mondayPlan, tuesdayPlan } from &#39;./plan.mocks&#39;;
-
-// #128 Plan your day: mockups for the design review. Mock data only. Today is Mon 30 Nov 2026, 10:35.
-
-const meta = {
-  title: &#39;Mockups/128 Plan your day&#39;,
-  parameters: {
-    docs: {
-      description: {
-        component:
-          &#39;Design mockups for #128 (docs/design/128-plan-your-day.md), with the owner\&#39;s picks: the plan has its own Plan tab (Q1 B) &#39; +
-          &#39;as an agenda list (Q2 A). The tab bar is Day, Plan, Settings; the Week page opens from an analysis icon on the Day view.&#39;,
-      },
-    },
-  },
-} satisfies Meta;
-export default meta;
-type Story = StoryObj&lt;typeof meta&gt;;
-
-const standup = mondayPlan.find((b) =&gt; b.id === &#39;p3&#39;)!;
-
-// ---- Navigation: Day, Plan, Settings; Week behind the analysis icon ----
-export const DayView: Story = {
-  name: &#39;Day view: Week behind the analysis icon&#39;,
-  render: () =&gt; &lt;DayLogOnly /&gt;,
-  parameters: { docs: { description: { story: &#39;The Day view stays log-only. The bar-chart icon at the top right opens the Week page.&#39; } } },
-};
-export const WeekPage: Story = { name: &#39;Week page: opened from the icon&#39;, render: () =&gt; &lt;WeekFromIcon /&gt; };
-
-// ---- Plan tab ----
-export const PlanToday: Story = {
-  name: &#39;Plan tab: today&#39;,
-  render: () =&gt; &lt;PlanTab blocks={mondayPlan} /&gt;,
-  parameters: { docs: { description: { story: &#39;Done blocks are struck through, a missed block offers Log as planned, the next block is marked &quot;in 10 min&quot;.&#39; } } },
-};
-export const PlanEmpty: Story = { name: &#39;Plan tab: no plan yet&#39;, render: () =&gt; &lt;PlanTab blocks={[]} /&gt; };
-export const PlanOffline: Story = { name: &#39;Plan tab: offline&#39;, render: () =&gt; &lt;PlanTab blocks={mondayPlan} connection=&quot;offline&quot; /&gt; };
-
-// ---- Sheets and the Week plan ----
-export const NewBlock: Story = { name: &#39;Block sheet: new block&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet /&gt;} /&gt; };
-export const EditBlock: Story = { name: &#39;Block sheet: edit, only this day or every Monday&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet block={standup} scope=&quot;day&quot; /&gt;} /&gt; };
-export const BlockTextEmpty: Story = { name: &#39;Block sheet: empty text refused&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet block={standup} error=&quot;text&quot; /&gt;} /&gt; };
-export const BlockEndBeforeStart: Story = { name: &#39;Block sheet: end before start refused&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet error=&quot;end&quot; /&gt;} /&gt; };
-export const WeekPlanMonday: Story = { name: &#39;Week plan: Monday&#39;, render: () =&gt; &lt;WeekPlan day=&quot;Mon&quot; blocks={mondayPlan} /&gt; };
-export const WeekPlanTuesday: Story = { name: &#39;Week plan: Tuesday&#39;, render: () =&gt; &lt;WeekPlan day=&quot;Tue&quot; blocks={tuesdayPlan} /&gt; };
-export const WeekPlanEmpty: Story = { name: &#39;Week plan: empty day&#39;, render: () =&gt; &lt;WeekPlan day=&quot;Wed&quot; blocks={[]} /&gt; };
-export const WeekPlanSaturday: Story = { name: &#39;Week plan: Saturday on&#39;, render: () =&gt; &lt;WeekPlan day=&quot;Sat&quot; blocks={[]} days={[&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;]} /&gt; };
-export const CopyDays: Story = { name: &#39;Week plan: copy Monday to…&#39;, render: () =&gt; &lt;WeekPlanOverlay sheet={&lt;CopySheet from=&quot;Mon&quot; /&gt;} /&gt; };
-
-// ---- Settings and push ----
-export const SettingsPlanPanel: Story = { name: &#39;Settings: Plan days and Heads-up&#39;, render: () =&gt; &lt;SettingsPlan /&gt; };
-export const SettingsHeadsUpOff: Story = { name: &#39;Settings: Heads-up off, Saturday on&#39;, render: () =&gt; &lt;SettingsPlan days={[&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;]} lead={0} /&gt; };
-export const Push: Story = { name: &#39;Heads-up push (lock screen)&#39;, render: () =&gt; &lt;HeadsUpPush /&gt; };
-
-function WeekPlanOverlay({ sheet }: { sheet: ReactNode }) {
-  return &lt;WeekPlan day=&quot;Mon&quot; blocks={mondayPlan} overlay={sheet} /&gt;;
-}
-</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-          
-          
-          <div class="note ok">
-                <div class="row">
-                  <span class="ex-name">Imports</span>
-                </div>
-                <pre><code>import {
-  BlockSheet,
-  CopySheet,
-  DayLogOnly,
-  HeadsUpPush,
-  PlanTab,
-  SettingsPlan,
-  WeekFromIcon,
-  WeekPlan,
-} from 'app';</code></pre>
-              </div>
-          
-          
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Day view: Week behind the analysis icon</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const DayView = () =&gt; &lt;DayLogOnly /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Week page: opened from the icon</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const WeekPage = () =&gt; &lt;WeekFromIcon /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Plan tab: today</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const PlanToday = () =&gt; &lt;PlanTab blocks={mondayPlan} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Plan tab: no plan yet</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const PlanEmpty = () =&gt; &lt;PlanTab blocks={[]} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Plan tab: offline</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const PlanOffline = () =&gt; &lt;PlanTab blocks={mondayPlan} connection=&quot;offline&quot; /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Block sheet: new block</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const NewBlock = () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet /&gt;} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Block sheet: edit, only this day or every Monday</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const EditBlock = () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet block={standup} scope=&quot;day&quot; /&gt;} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Block sheet: empty text refused</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const BlockTextEmpty = () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet block={standup} error=&quot;text&quot; /&gt;} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Block sheet: end before start refused</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const BlockEndBeforeStart = () =&gt; &lt;WeekPlanOverlay sheet={&lt;BlockSheet error=&quot;end&quot; /&gt;} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Week plan: Monday</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const WeekPlanMonday = () =&gt; &lt;WeekPlan day=&quot;Mon&quot; blocks={mondayPlan} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Week plan: Tuesday</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const WeekPlanTuesday = () =&gt; &lt;WeekPlan day=&quot;Tue&quot; blocks={tuesdayPlan} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Week plan: empty day</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const WeekPlanEmpty = () =&gt; &lt;WeekPlan day=&quot;Wed&quot; blocks={[]} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Week plan: Saturday on</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const WeekPlanSaturday = () =&gt; &lt;WeekPlan day=&quot;Sat&quot; blocks={[]} days={[&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;]} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Week plan: copy Monday to…</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const CopyDays = () =&gt; &lt;WeekPlanOverlay sheet={&lt;CopySheet from=&quot;Mon&quot; /&gt;} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Settings: Plan days and Heads-up</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const SettingsPlanPanel = () =&gt; &lt;SettingsPlan /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Settings: Heads-up off, Saturday on</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const SettingsHeadsUpOff = () =&gt; &lt;SettingsPlan days={[&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;]} lead={0} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Heads-up push (lock screen)</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Push = () =&gt; &lt;HeadsUpPush /&gt;;</code></pre>
-              
-            </div>
-        </div>
-    
-    
-  </div>
-</article>
 <article
   
   class="card 
@@ -5074,9 +4432,9 @@ function WeekPlanOverlay({ sheet }: { sheet: ReactNode }) {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Viewport</h2>
       <div class="badges">
-        <label for="c-error-1-checks-viewport-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-1-checks-viewport-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-1-checks-viewport-stories" class="badge err as-toggle">5/5 story errors</label>
+        <label for="c-error-0-checks-viewport-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-checks-viewport-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-0-checks-viewport-stories" class="badge err as-toggle">5/5 story errors</label>
         
         
       </div>
@@ -5088,9 +4446,9 @@ function WeekPlanOverlay({ sheet }: { sheet: ReactNode }) {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-1-checks-viewport-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-1-checks-viewport-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-1-checks-viewport-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-0-checks-viewport-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-checks-viewport-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-checks-viewport-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
