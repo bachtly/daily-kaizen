@@ -443,3 +443,13 @@ input.text[aria-invalid="true"], select.text[aria-invalid="true"] { border-color
 .panel .label { font-size: 15px; font-weight: 600; margin: 14px 0 0; }
 .panel .label:first-of-type { margin-top: 4px; }
 .panel .hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+
+/* Plan block sheet */
+.choice { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; border: 0; padding: 0; }
+.choice label {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border: 1px solid var(--line);
+  border-radius: 12px; font-size: 16px; cursor: pointer;
+}
+.choice label:has(input:checked) { border-color: var(--accent); }
+.choice input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+.delete-link { color: var(--error); }
