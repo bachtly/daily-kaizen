@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/8 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">2/8 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">5/105 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">54/105 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/11 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">2/11 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">5/120 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">62/120 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.8s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.4s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -1804,6 +1804,392 @@ browser: &#39;ios-safari&#39; | &#39;ios-chrome&#39; | &#39;android-chrome&#39; 
   </div>
 </article>
 <article
+  id="screens-plan-block-sheet"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="PlanBlockSheet">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> PlanBlockSheet</h2>
+      <div class="badges">
+        <label for="c-3-screens-plan-block-sheet-props" class="badge ok as-toggle">14 prop types</label>
+        
+        <label for="c-3-screens-plan-block-sheet-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/ui/PlanBlockSheet.stories.tsx">screens-plan-block-sheet · ./src/ui/PlanBlockSheet.stories.tsx</div>
+    
+    <div class="hint">Add, edit and delete a Plan block. A weekly block asks &quot;Only &lt;date&gt;&quot; or &quot;Every &lt;weekday&gt;&quot; on save and delete.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-3-screens-plan-block-sheet-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-screens-plan-block-sheet-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">14 prop types</span>
+            </div>
+            <pre><code>Component: src/ui/PlanBlockSheet.tsx::PlanBlockSheet</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * The block to edit; none = a new block.
+ */
+block?: Pick&lt;Tables[&#39;plan_blocks&#39;][&#39;Row&#39;], &#39;id&#39; | &#39;text&#39; | &#39;starts&#39; | &#39;ends&#39; | &#39;weekday&#39; | &#39;on_date&#39;&gt;
+
+connection?: &#39;online&#39; | &#39;offline&#39; | &#39;signed-out&#39; = &#39;online&#39;
+
+/**
+ * The date the sheet was opened from (`YYYY-MM-DD`). Left out on the Week plan, where blocks are always weekly.
+ */
+date?: string
+
+initialEnd?: string
+
+/**
+ * Show an error on open (stories).
+ */
+initialError?: &#39;plan_text_empty&#39; | &#39;plan_end_not_after_start&#39;
+
+initialStart?: string
+
+initialText?: string
+
+onAdd: (block: NewPlanBlock) =&gt; Promise&lt;Result&lt;unknown&gt;&gt;
+
+onClose: () =&gt; void
+
+onDelete: (id: string, date: string, scope: PlanScope) =&gt; Promise&lt;Result&lt;unknown&gt;&gt;
+
+onEdit: (id: string, date: string, fields: PlanBlockFields, scope: PlanScope) =&gt; Promise&lt;Result&lt;unknown&gt;&gt;
+
+/**
+ * After a confirmed save or delete.
+ */
+onSaved: () =&gt; void
+
+returnFocusTo?: HTMLElement | null
+
+/**
+ * New block from the Week plan: ISO weekday (1-7).
+ */
+weekday?: number</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { PlanBlockSheet } from 'app';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">New block</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const New = () =&gt; &lt;PlanBlockSheet
+    date=&quot;2026-11-30&quot;
+    onAdd={async () =&gt; ({ ok: true as const, data: null })}
+    onEdit={async () =&gt; ({ ok: true as const, data: null })}
+    onDelete={async () =&gt; ({ ok: true as const, data: null })}
+    onSaved={() =&gt; {}}
+    onClose={() =&gt; {}} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Edit: only this day or every Monday</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Edit = () =&gt; &lt;PlanBlockSheet
+    date=&quot;2026-11-30&quot;
+    onAdd={async () =&gt; ({ ok: true as const, data: null })}
+    onEdit={async () =&gt; ({ ok: true as const, data: null })}
+    onDelete={async () =&gt; ({ ok: true as const, data: null })}
+    onSaved={() =&gt; {}}
+    onClose={() =&gt; {}}
+    block={{ id: &#39;b1&#39;, text: &#39;Standup&#39;, starts: &#39;09:00:00&#39;, ends: &#39;09:30:00&#39;, weekday: 1, on_date: null }} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty text refused</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EmptyTextRefused = () =&gt; &lt;PlanBlockSheet
+    date=&quot;2026-11-30&quot;
+    onAdd={async () =&gt; ({ ok: true as const, data: null })}
+    onEdit={async () =&gt; ({ ok: true as const, data: null })}
+    onDelete={async () =&gt; ({ ok: true as const, data: null })}
+    onSaved={() =&gt; {}}
+    onClose={() =&gt; {}}
+    initialText=&quot;&quot;
+    initialError=&quot;plan_text_empty&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">End before start refused</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EndBeforeStartRefused = () =&gt; &lt;PlanBlockSheet
+    date=&quot;2026-11-30&quot;
+    onAdd={async () =&gt; ({ ok: true as const, data: null })}
+    onEdit={async () =&gt; ({ ok: true as const, data: null })}
+    onDelete={async () =&gt; ({ ok: true as const, data: null })}
+    onSaved={() =&gt; {}}
+    onClose={() =&gt; {}}
+    initialText=&quot;Deep work&quot;
+    initialStart=&quot;13:30&quot;
+    initialEnd=&quot;13:00&quot;
+    initialError=&quot;plan_end_not_after_start&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Offline</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Offline = () =&gt; &lt;PlanBlockSheet
+    date=&quot;2026-11-30&quot;
+    onAdd={async () =&gt; ({ ok: true as const, data: null })}
+    onEdit={async () =&gt; ({ ok: true as const, data: null })}
+    onDelete={async () =&gt; ({ ok: true as const, data: null })}
+    onSaved={() =&gt; {}}
+    onClose={() =&gt; {}}
+    block={{ id: &#39;b1&#39;, text: &#39;Standup&#39;, starts: &#39;09:00:00&#39;, ends: &#39;09:30:00&#39;, weekday: 1, on_date: null }}
+    connection=&quot;offline&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="screens-plan-tab"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="PlanView">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> PlanView</h2>
+      <div class="badges">
+        <label for="c-4-screens-plan-tab-props" class="badge ok as-toggle">13 prop types</label>
+        
+        <label for="c-4-screens-plan-tab-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/ui/PlanScreen.stories.tsx">screens-plan-tab · ./src/ui/PlanScreen.stories.tsx</div>
+    
+    <div class="hint">The Plan tab: the date&#39;s Day plan as an agenda list, with a strip of this week&#39;s Plan days (#128).</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-4-screens-plan-tab-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-screens-plan-tab-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">13 prop types</span>
+            </div>
+            <pre><code>Component: src/ui/PlanScreen.tsx::PlanView</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>actions: {
+  createEntry: (entry: NewEntry) =&gt; Promise&lt;Result&lt;unknown&gt;&gt;;
+  addBlock: (block: NewPlanBlock) =&gt; Promise&lt;Result&lt;unknown&gt;&gt;;
+  editBlock: (id: string, date: string, fields: PlanBlockFields, scope: PlanScope) =&gt; Promise&lt;Result&lt;unknown&gt;&gt;;
+  deleteBlock: (id: string, date: string, scope: PlanScope) =&gt; Promise&lt;Result&lt;unknown&gt;&gt;;
+}
+
+blocks: unknown
+
+connection?: &#39;online&#39; | &#39;offline&#39; | &#39;signed-out&#39; = &#39;online&#39;
+
+/**
+ * The date planned, `YYYY-MM-DD`.
+ */
+date: string
+
+entries: unknown
+
+/**
+ * Start with the New block sheet or a block&#39;s editor open (stories).
+ */
+initialSheet?: &#39;new&#39; | string
+
+loading?: boolean
+
+now: number
+
+onPickDay: (date: string) =&gt; void
+
+/**
+ * Plan days, ISO 1-7.
+ */
+planDays: unknown
+
+refreshedAt: string | null
+
+skips: unknown
+
+timeZone: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { PlanView } from 'app';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Today</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const Today = () =&gt; &lt;PlanView
+    date=&quot;2026-11-30&quot;
+    timeZone=&quot;UTC&quot;
+    now={Date.parse(&#39;2026-11-30T10:20:00Z&#39;)}
+    blocks={[
+      block(&#39;a&#39;, &#39;Standup&#39;, &#39;09:00:00&#39;, &#39;09:30:00&#39;),
+      block(&#39;b&#39;, &#39;Deep work: design doc&#39;, &#39;09:30:00&#39;, &#39;10:00:00&#39;),
+      block(&#39;c&#39;, &#39;Review PRs&#39;, &#39;10:30:00&#39;, &#39;11:00:00&#39;),
+      block(&#39;d&#39;, &#39;Planning&#39;, &#39;14:00:00&#39;, &#39;15:00:00&#39;, { weekday: null, on_date: &#39;2026-11-30&#39; }),
+    ]}
+    skips={[]}
+    planDays={[1, 2, 3, 4, 5]}
+    entries={[{
+      id: &#39;e1&#39;, text: &#39;Standup&#39;, started_at: &#39;2026-11-30T09:00:00Z&#39;, ended_at: &#39;2026-11-30T09:30:00Z&#39;, created_at: &#39;2026-11-30T09:30:00Z&#39;,
+      time_zone: &#39;UTC&#39;, category_id: null, tag_source: null, suggested_category_id: null, tagging_gave_up_at: null,
+    }]}
+    refreshedAt=&quot;2026-11-30T10:15:00Z&quot;
+    onPickDay={() =&gt; {}}
+    actions={{ createEntry: ok, addBlock: ok, editBlock: ok, deleteBlock: ok }} /&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `block`, `ok` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No plan yet</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const NoPlanYet = () =&gt; &lt;PlanView
+    date=&quot;2026-11-30&quot;
+    timeZone=&quot;UTC&quot;
+    now={Date.parse(&#39;2026-11-30T10:20:00Z&#39;)}
+    blocks={[]}
+    skips={[]}
+    planDays={[1, 2, 3, 4, 5]}
+    entries={[{
+      id: &#39;e1&#39;, text: &#39;Standup&#39;, started_at: &#39;2026-11-30T09:00:00Z&#39;, ended_at: &#39;2026-11-30T09:30:00Z&#39;, created_at: &#39;2026-11-30T09:30:00Z&#39;,
+      time_zone: &#39;UTC&#39;, category_id: null, tag_source: null, suggested_category_id: null, tagging_gave_up_at: null,
+    }]}
+    refreshedAt=&quot;2026-11-30T10:15:00Z&quot;
+    onPickDay={() =&gt; {}}
+    actions={{ createEntry: ok, addBlock: ok, editBlock: ok, deleteBlock: ok }} /&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `ok` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Offline</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const Offline = () =&gt; &lt;PlanView
+    date=&quot;2026-11-30&quot;
+    timeZone=&quot;UTC&quot;
+    now={Date.parse(&#39;2026-11-30T10:20:00Z&#39;)}
+    blocks={[
+      block(&#39;a&#39;, &#39;Standup&#39;, &#39;09:00:00&#39;, &#39;09:30:00&#39;),
+      block(&#39;b&#39;, &#39;Deep work: design doc&#39;, &#39;09:30:00&#39;, &#39;10:00:00&#39;),
+      block(&#39;c&#39;, &#39;Review PRs&#39;, &#39;10:30:00&#39;, &#39;11:00:00&#39;),
+      block(&#39;d&#39;, &#39;Planning&#39;, &#39;14:00:00&#39;, &#39;15:00:00&#39;, { weekday: null, on_date: &#39;2026-11-30&#39; }),
+    ]}
+    skips={[]}
+    planDays={[1, 2, 3, 4, 5]}
+    entries={[{
+      id: &#39;e1&#39;, text: &#39;Standup&#39;, started_at: &#39;2026-11-30T09:00:00Z&#39;, ended_at: &#39;2026-11-30T09:30:00Z&#39;, created_at: &#39;2026-11-30T09:30:00Z&#39;,
+      time_zone: &#39;UTC&#39;, category_id: null, tag_source: null, suggested_category_id: null, tagging_gave_up_at: null,
+    }]}
+    refreshedAt=&quot;2026-11-30T10:15:00Z&quot;
+    onPickDay={() =&gt; {}}
+    actions={{ createEntry: ok, addBlock: ok, editBlock: ok, deleteBlock: ok }}
+    connection=&quot;offline&quot; /&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `block`, `ok` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="screens-3-settings"
   class="card 
   no-error
@@ -1818,9 +2204,9 @@ browser: &#39;ios-safari&#39; | &#39;ios-chrome&#39; | &#39;android-chrome&#39; 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SettingsView</h2>
       <div class="badges">
-        <label for="c-3-screens-3-settings-props" class="badge ok as-toggle">29 prop types</label>
+        <label for="c-5-screens-3-settings-props" class="badge ok as-toggle">33 prop types</label>
         
-        <label for="c-3-screens-3-settings-stories" class="badge ok as-toggle">17 stories</label>
+        <label for="c-5-screens-3-settings-stories" class="badge ok as-toggle">19 stories</label>
         
         
       </div>
@@ -1834,10 +2220,10 @@ browser: &#39;ios-safari&#39; | &#39;ios-chrome&#39; | &#39;android-chrome&#39; 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-3-screens-3-settings-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-5-screens-3-settings-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-3-screens-3-settings-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-5-screens-3-settings-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1847,7 +2233,7 @@ browser: &#39;ios-safari&#39; | &#39;ios-chrome&#39; | &#39;android-chrome&#39; 
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">29 prop types</span>
+              <span class="badge ok">33 prop types</span>
             </div>
             <pre><code>Component: src/ui/SettingsScreen.tsx::SettingsView</code></pre>
             <pre><code>Props:</code></pre>
@@ -1865,10 +2251,12 @@ connection?: &#39;online&#39; | &#39;offline&#39; | &#39;signed-out&#39; = &#39;
  */
 fab?: React.ReactNode
 
+headsUp?: number = 10
+
 /**
  * Parts still being read: each shows a Skeleton, never a default as if it were real.
  */
-loading?: { push?: boolean; hours?: boolean; nudge?: boolean; speed?: boolean } = {}
+loading?: { push?: boolean; hours?: boolean; nudge?: boolean; speed?: boolean; plan?: boolean } = {}
 
 /**
  * The Server refused the gap (`nudge_gap_out_of_range`).
@@ -1879,7 +2267,11 @@ nudgeHours?: number = 3
 
 onCoachNote?: (body: string) =&gt; Promise&lt;Result&lt;unknown&gt;&gt;
 
+onHeadsUp?: (v: number) =&gt; void = () =&gt; {}
+
 onNudgeHours?: (v: number) =&gt; void = () =&gt; {}
+
+onPlanDays?: (v: number[]) =&gt; void = () =&gt; {}
 
 onQuietEnd?: (v: string) =&gt; void = () =&gt; {}
 
@@ -1890,6 +2282,8 @@ onSave?: () =&gt; void
 onSignOut?: () =&gt; void
 
 onTurnOn?: () =&gt; void
+
+planDays?: number[] = [1, 2, 3, 4, 5]
 
 push?: &#39;off&#39; | &#39;on&#39; | &#39;denied&#39; | &#39;not-installed&#39; = &#39;off&#39;
 
@@ -2142,6 +2536,29 @@ import { LogFab } from './LogFab';</code></pre>
     onCoachNote={() =&gt; new Promise&lt;{ ok: true; data: null }&gt;((res) =&gt; setTimeout(() =&gt; res({ ok: true, data: null }), 600))} /&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Plan: Plan days and Heads-up</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const PlanDefault = () =&gt; &lt;SettingsView fab={&lt;LogFab onOpen={() =&gt; {}} /&gt;} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Plan: Heads-up off, Saturday on</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const PlanHeadsUpOffSaturdayOn = () =&gt; &lt;SettingsView
+    fab={&lt;LogFab onOpen={() =&gt; {}} /&gt;}
+    planDays={[1, 2, 3, 4, 5, 6]}
+    headsUp={0} /&gt;;</code></pre>
+              
+            </div>
         </div>
     
     
@@ -2162,9 +2579,9 @@ import { LogFab } from './LogFab';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SignInView</h2>
       <div class="badges">
-        <label for="c-4-screens-4-sign-in-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-6-screens-4-sign-in-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-4-screens-4-sign-in-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-6-screens-4-sign-in-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -2178,10 +2595,10 @@ import { LogFab } from './LogFab';</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-4-screens-4-sign-in-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-6-screens-4-sign-in-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-4-screens-4-sign-in-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-6-screens-4-sign-in-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2332,9 +2749,9 @@ step?: &#39;email&#39; | &#39;code&#39; = &#39;email&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Viewport</h2>
       <div class="badges">
-        <label for="c-5-checks-viewport-err" class="badge err as-toggle">API error</label>
-        <label for="c-5-checks-viewport-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-5-checks-viewport-stories" class="badge err as-toggle">5/5 story errors</label>
+        <label for="c-7-checks-viewport-err" class="badge err as-toggle">API error</label>
+        <label for="c-7-checks-viewport-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-7-checks-viewport-stories" class="badge err as-toggle">5/5 story errors</label>
         
         
       </div>
@@ -2346,9 +2763,9 @@ step?: &#39;email&#39; | &#39;code&#39; = &#39;email&#39;</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-5-checks-viewport-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-5-checks-viewport-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-5-checks-viewport-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-checks-viewport-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-7-checks-viewport-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-checks-viewport-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2544,6 +2961,204 @@ export const W430 = fits(430);
   </div>
 </article>
 <article
+  id="screens-week-plan"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="WeekPlanView">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> WeekPlanView</h2>
+      <div class="badges">
+        <label for="c-8-screens-week-plan-props" class="badge ok as-toggle">9 prop types</label>
+        
+        <label for="c-8-screens-week-plan-stories" class="badge ok as-toggle">5 stories · 5 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/ui/WeekPlanScreen.stories.tsx">screens-week-plan · ./src/ui/WeekPlanScreen.stories.tsx</div>
+    
+    <div class="hint">The Week plan (`/plan/week`): the repeating plan per Plan day, with &quot;Copy &lt;day&gt; to…&quot; (#128).</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-8-screens-week-plan-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-8-screens-week-plan-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">9 prop types</span>
+            </div>
+            <pre><code>Component: src/ui/WeekPlanScreen.tsx::WeekPlanView</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>actions: {
+  addBlock: (block: NewPlanBlock) =&gt; Promise&lt;Result&lt;unknown&gt;&gt;;
+  editBlock: (id: string, date: string, fields: PlanBlockFields, scope: PlanScope) =&gt; Promise&lt;Result&lt;unknown&gt;&gt;;
+  deleteBlock: (id: string, date: string, scope: PlanScope) =&gt; Promise&lt;Result&lt;unknown&gt;&gt;;
+  copyDay: (from: number, to: number[], blocks: readonly PlanBlockRow[]) =&gt; Promise&lt;Result&lt;unknown&gt;&gt;;
+}
+
+blocks: unknown
+
+connection?: &#39;online&#39; | &#39;offline&#39; | &#39;signed-out&#39; = &#39;online&#39;
+
+/**
+ * Weekday selected first (ISO 1-7); default the first Plan day.
+ */
+initialDay?: number
+
+/**
+ * Start with the New block sheet or the copy picker open (stories).
+ */
+initialSheet?: &#39;new&#39; | &#39;copy&#39;
+
+loading?: boolean
+
+/**
+ * Plan days, ISO 1-7.
+ */
+planDays: unknown
+
+refreshedAt: string | null
+
+timeZone?: string = &#39;UTC&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { WeekPlanView } from 'app';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Monday</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const Monday = () =&gt; &lt;WeekPlanView
+    blocks={[
+      block(&#39;a&#39;, &#39;Standup&#39;, &#39;09:00:00&#39;, &#39;09:30:00&#39;),
+      block(&#39;b&#39;, &#39;Deep work: design doc&#39;, &#39;09:30:00&#39;, &#39;11:00:00&#39;),
+      block(&#39;c&#39;, &#39;Review PRs&#39;, &#39;14:00:00&#39;, &#39;15:00:00&#39;),
+      block(&#39;d&#39;, &#39;Weekend run&#39;, &#39;08:00:00&#39;, &#39;09:00:00&#39;, 6),
+    ]}
+    planDays={[1, 2, 3, 4, 5]}
+    refreshedAt=&quot;2026-11-30T10:15:00Z&quot;
+    actions={{ addBlock: ok, editBlock: ok, deleteBlock: ok, copyDay: ok }} /&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `block`, `ok` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Tuesday (empty)</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const EmptyDay = () =&gt; &lt;WeekPlanView
+    blocks={[
+      block(&#39;a&#39;, &#39;Standup&#39;, &#39;09:00:00&#39;, &#39;09:30:00&#39;),
+      block(&#39;b&#39;, &#39;Deep work: design doc&#39;, &#39;09:30:00&#39;, &#39;11:00:00&#39;),
+      block(&#39;c&#39;, &#39;Review PRs&#39;, &#39;14:00:00&#39;, &#39;15:00:00&#39;),
+      block(&#39;d&#39;, &#39;Weekend run&#39;, &#39;08:00:00&#39;, &#39;09:00:00&#39;, 6),
+    ]}
+    planDays={[1, 2, 3, 4, 5]}
+    refreshedAt=&quot;2026-11-30T10:15:00Z&quot;
+    actions={{ addBlock: ok, editBlock: ok, deleteBlock: ok, copyDay: ok }}
+    initialDay={2} /&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `block`, `ok` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Saturday On</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const SaturdayOn = () =&gt; &lt;WeekPlanView
+    blocks={[
+      block(&#39;a&#39;, &#39;Standup&#39;, &#39;09:00:00&#39;, &#39;09:30:00&#39;),
+      block(&#39;b&#39;, &#39;Deep work: design doc&#39;, &#39;09:30:00&#39;, &#39;11:00:00&#39;),
+      block(&#39;c&#39;, &#39;Review PRs&#39;, &#39;14:00:00&#39;, &#39;15:00:00&#39;),
+      block(&#39;d&#39;, &#39;Weekend run&#39;, &#39;08:00:00&#39;, &#39;09:00:00&#39;, 6),
+    ]}
+    planDays={[1, 2, 3, 4, 5, 6]}
+    refreshedAt=&quot;2026-11-30T10:15:00Z&quot;
+    actions={{ addBlock: ok, editBlock: ok, deleteBlock: ok, copyDay: ok }}
+    initialDay={6} /&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `block`, `ok` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Copy Picker</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const CopyPicker = () =&gt; &lt;WeekPlanView
+    blocks={[
+      block(&#39;a&#39;, &#39;Standup&#39;, &#39;09:00:00&#39;, &#39;09:30:00&#39;),
+      block(&#39;b&#39;, &#39;Deep work: design doc&#39;, &#39;09:30:00&#39;, &#39;11:00:00&#39;),
+      block(&#39;c&#39;, &#39;Review PRs&#39;, &#39;14:00:00&#39;, &#39;15:00:00&#39;),
+      block(&#39;d&#39;, &#39;Weekend run&#39;, &#39;08:00:00&#39;, &#39;09:00:00&#39;, 6),
+    ]}
+    planDays={[1, 2, 3, 4, 5]}
+    refreshedAt=&quot;2026-11-30T10:15:00Z&quot;
+    actions={{ addBlock: ok, editBlock: ok, deleteBlock: ok, copyDay: ok }}
+    initialSheet=&quot;copy&quot; /&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `block`, `ok` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Offline</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const Offline = () =&gt; &lt;WeekPlanView
+    blocks={[
+      block(&#39;a&#39;, &#39;Standup&#39;, &#39;09:00:00&#39;, &#39;09:30:00&#39;),
+      block(&#39;b&#39;, &#39;Deep work: design doc&#39;, &#39;09:30:00&#39;, &#39;11:00:00&#39;),
+      block(&#39;c&#39;, &#39;Review PRs&#39;, &#39;14:00:00&#39;, &#39;15:00:00&#39;),
+      block(&#39;d&#39;, &#39;Weekend run&#39;, &#39;08:00:00&#39;, &#39;09:00:00&#39;, 6),
+    ]}
+    planDays={[1, 2, 3, 4, 5]}
+    refreshedAt=&quot;2026-11-30T10:15:00Z&quot;
+    actions={{ addBlock: ok, editBlock: ok, deleteBlock: ok, copyDay: ok }}
+    connection=&quot;offline&quot; /&gt;;</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `block`, `ok` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="screens-2-week-insights"
   class="card 
   no-error
@@ -2558,9 +3173,9 @@ export const W430 = fits(430);
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> WeekView</h2>
       <div class="badges">
-        <label for="c-6-screens-2-week-insights-props" class="badge ok as-toggle">25 prop types</label>
+        <label for="c-9-screens-2-week-insights-props" class="badge ok as-toggle">25 prop types</label>
         
-        <label for="c-6-screens-2-week-insights-stories" class="badge ok as-toggle">10 stories · 10 incomplete</label>
+        <label for="c-9-screens-2-week-insights-stories" class="badge ok as-toggle">10 stories · 10 incomplete</label>
         
         
       </div>
@@ -2574,10 +3189,10 @@ export const W430 = fits(430);
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-6-screens-2-week-insights-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-screens-2-week-insights-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-6-screens-2-week-insights-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-9-screens-2-week-insights-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3162,9 +3777,9 @@ import { LogFab } from './LogFab';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> WeekView</h2>
       <div class="badges">
-        <label for="c-7-screens-2-week-props" class="badge ok as-toggle">25 prop types</label>
+        <label for="c-10-screens-2-week-props" class="badge ok as-toggle">25 prop types</label>
         
-        <label for="c-7-screens-2-week-stories" class="badge ok as-toggle">21 stories · 21 incomplete</label>
+        <label for="c-10-screens-2-week-stories" class="badge ok as-toggle">21 stories · 21 incomplete</label>
         
         
       </div>
@@ -3178,10 +3793,10 @@ import { LogFab } from './LogFab';</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-7-screens-2-week-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-screens-2-week-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-7-screens-2-week-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-10-screens-2-week-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     

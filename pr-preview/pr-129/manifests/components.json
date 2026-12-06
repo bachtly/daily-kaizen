@@ -2159,36 +2159,72 @@
                   "name": "Pick",
                   "elements": [
                     {
-                      "name": "Pick",
+                      "name": "intersection",
+                      "raw": "Pick<Tables['settings']['Row'], 'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'> &\n// Optional until every fixture carries them; a refresh always stores them.\nPartial<Pick<Tables['settings']['Row'], 'plan_weekdays' | 'heads_up_minutes'>>",
                       "elements": [
                         {
-                          "name": "signature['Tables']['settings']['Row']",
-                          "raw": "Tables['settings']['Row']"
-                        },
-                        {
-                          "name": "union",
-                          "raw": "'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'",
+                          "name": "Pick",
                           "elements": [
                             {
-                              "name": "literal",
-                              "value": "'time_zone'"
+                              "name": "signature['Tables']['settings']['Row']",
+                              "raw": "Tables['settings']['Row']"
                             },
                             {
-                              "name": "literal",
-                              "value": "'quiet_start'"
-                            },
-                            {
-                              "name": "literal",
-                              "value": "'quiet_end'"
-                            },
-                            {
-                              "name": "literal",
-                              "value": "'nudge_gap_hours'"
+                              "name": "union",
+                              "raw": "'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'",
+                              "elements": [
+                                {
+                                  "name": "literal",
+                                  "value": "'time_zone'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'quiet_start'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'quiet_end'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'nudge_gap_hours'"
+                                }
+                              ]
                             }
-                          ]
+                          ],
+                          "raw": "Pick<Tables['settings']['Row'], 'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'>"
+                        },
+                        {
+                          "name": "Partial",
+                          "elements": [
+                            {
+                              "name": "Pick",
+                              "elements": [
+                                {
+                                  "name": "signature['Tables']['settings']['Row']",
+                                  "raw": "Tables['settings']['Row']"
+                                },
+                                {
+                                  "name": "union",
+                                  "raw": "'plan_weekdays' | 'heads_up_minutes'",
+                                  "elements": [
+                                    {
+                                      "name": "literal",
+                                      "value": "'plan_weekdays'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'heads_up_minutes'"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "raw": "Pick<Tables['settings']['Row'], 'plan_weekdays' | 'heads_up_minutes'>"
+                            }
+                          ],
+                          "raw": "Partial<Pick<Tables['settings']['Row'], 'plan_weekdays' | 'heads_up_minutes'>>"
                         }
-                      ],
-                      "raw": "Pick<Tables['settings']['Row'], 'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'>"
+                      ]
                     },
                     {
                       "name": "union",
@@ -2918,6 +2954,1481 @@
       ],
       "import": "import { InstallHelp } from 'app';"
     },
+    "screens-plan-block-sheet": {
+      "id": "screens-plan-block-sheet",
+      "name": "PlanBlockSheet",
+      "path": "./src/ui/PlanBlockSheet.stories.tsx",
+      "jsDocTags": {},
+      "description": "Add, edit and delete a Plan block. A weekly block asks \"Only <date>\" or \"Every <weekday>\" on save and delete.",
+      "reactDocgen": {
+        "description": "Add, edit and delete a Plan block. A weekly block asks \"Only <date>\" or \"Every <weekday>\" on save and delete.",
+        "methods": [],
+        "displayName": "PlanBlockSheet",
+        "definedInFile": "/home/runner/work/daily-kaizen/daily-kaizen/app/src/ui/PlanBlockSheet.tsx",
+        "actualName": "PlanBlockSheet",
+        "exportName": "PlanBlockSheet",
+        "props": {
+          "block": {
+            "required": false,
+            "tsType": {
+              "name": "Pick",
+              "elements": [
+                {
+                  "name": "signature['Tables']['plan_blocks']['Row']",
+                  "raw": "Tables['plan_blocks']['Row']"
+                },
+                {
+                  "name": "union",
+                  "raw": "'id' | 'text' | 'starts' | 'ends' | 'weekday' | 'on_date'",
+                  "elements": [
+                    {
+                      "name": "literal",
+                      "value": "'id'"
+                    },
+                    {
+                      "name": "literal",
+                      "value": "'text'"
+                    },
+                    {
+                      "name": "literal",
+                      "value": "'starts'"
+                    },
+                    {
+                      "name": "literal",
+                      "value": "'ends'"
+                    },
+                    {
+                      "name": "literal",
+                      "value": "'weekday'"
+                    },
+                    {
+                      "name": "literal",
+                      "value": "'on_date'"
+                    }
+                  ]
+                }
+              ],
+              "raw": "Pick<Tables['plan_blocks']['Row'], 'id' | 'text' | 'starts' | 'ends' | 'weekday' | 'on_date'>"
+            },
+            "description": "The block to edit; none = a new block."
+          },
+          "date": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The date the sheet was opened from (`YYYY-MM-DD`). Left out on the Week plan, where blocks are always weekly."
+          },
+          "weekday": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "New block from the Week plan: ISO weekday (1-7)."
+          },
+          "connection": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'online' | 'offline' | 'signed-out'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'online'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'offline'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'signed-out'"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'online'",
+              "computed": false
+            }
+          },
+          "onAdd": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(block: NewPlanBlock) => Promise<Result<unknown>>",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "intersection",
+                      "raw": "PlanBlockFields & Pick<Tables['plan_blocks']['Row'], 'id' | 'weekday' | 'on_date'>",
+                      "elements": [
+                        {
+                          "name": "Pick",
+                          "elements": [
+                            {
+                              "name": "signature['Tables']['plan_blocks']['Row']",
+                              "raw": "Tables['plan_blocks']['Row']"
+                            },
+                            {
+                              "name": "union",
+                              "raw": "'text' | 'starts' | 'ends'",
+                              "elements": [
+                                {
+                                  "name": "literal",
+                                  "value": "'text'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'starts'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'ends'"
+                                }
+                              ]
+                            }
+                          ],
+                          "raw": "Pick<Tables['plan_blocks']['Row'], 'text' | 'starts' | 'ends'>"
+                        },
+                        {
+                          "name": "Pick",
+                          "elements": [
+                            {
+                              "name": "signature['Tables']['plan_blocks']['Row']",
+                              "raw": "Tables['plan_blocks']['Row']"
+                            },
+                            {
+                              "name": "union",
+                              "raw": "'id' | 'weekday' | 'on_date'",
+                              "elements": [
+                                {
+                                  "name": "literal",
+                                  "value": "'id'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'weekday'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'on_date'"
+                                }
+                              ]
+                            }
+                          ],
+                          "raw": "Pick<Tables['plan_blocks']['Row'], 'id' | 'weekday' | 'on_date'>"
+                        }
+                      ]
+                    },
+                    "name": "block"
+                  }
+                ],
+                "return": {
+                  "name": "Promise",
+                  "elements": [
+                    {
+                      "name": "union",
+                      "raw": "{ ok: true; data: T } | { ok: false; error: ErrorKey }",
+                      "elements": [
+                        {
+                          "name": "signature",
+                          "type": "object",
+                          "raw": "{ ok: true; data: T }",
+                          "signature": {
+                            "properties": [
+                              {
+                                "key": "ok",
+                                "value": {
+                                  "name": "literal",
+                                  "value": "true",
+                                  "required": true
+                                }
+                              },
+                              {
+                                "key": "data",
+                                "value": {
+                                  "name": "unknown",
+                                  "required": true
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "signature",
+                          "type": "object",
+                          "raw": "{ ok: false; error: ErrorKey }",
+                          "signature": {
+                            "properties": [
+                              {
+                                "key": "ok",
+                                "value": {
+                                  "name": "literal",
+                                  "value": "false",
+                                  "required": true
+                                }
+                              },
+                              {
+                                "key": "error",
+                                "value": {
+                                  "name": "union",
+                                  "raw": "ValidationKey | 'unknown' | 'session_lost' | 'server' | 'too_soon' | 'week_not_allowed'",
+                                  "elements": [
+                                    {
+                                      "name": "unknown[number]",
+                                      "raw": "(typeof VALIDATION_KEYS)[number]"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'unknown'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'session_lost'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'server'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'too_soon'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'week_not_allowed'"
+                                    }
+                                  ],
+                                  "required": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "raw": "Promise<Result<unknown>>"
+                }
+              }
+            },
+            "description": ""
+          },
+          "onEdit": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(id: string, date: string, fields: PlanBlockFields, scope: PlanScope) => Promise<Result<unknown>>",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "id"
+                  },
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "date"
+                  },
+                  {
+                    "type": {
+                      "name": "Pick",
+                      "elements": [
+                        {
+                          "name": "signature['Tables']['plan_blocks']['Row']",
+                          "raw": "Tables['plan_blocks']['Row']"
+                        },
+                        {
+                          "name": "union",
+                          "raw": "'text' | 'starts' | 'ends'",
+                          "elements": [
+                            {
+                              "name": "literal",
+                              "value": "'text'"
+                            },
+                            {
+                              "name": "literal",
+                              "value": "'starts'"
+                            },
+                            {
+                              "name": "literal",
+                              "value": "'ends'"
+                            }
+                          ]
+                        }
+                      ],
+                      "raw": "Pick<Tables['plan_blocks']['Row'], 'text' | 'starts' | 'ends'>"
+                    },
+                    "name": "fields"
+                  },
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "'day' | 'every'",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'day'"
+                        },
+                        {
+                          "name": "literal",
+                          "value": "'every'"
+                        }
+                      ]
+                    },
+                    "name": "scope"
+                  }
+                ],
+                "return": {
+                  "name": "Promise",
+                  "elements": [
+                    {
+                      "name": "union",
+                      "raw": "{ ok: true; data: T } | { ok: false; error: ErrorKey }",
+                      "elements": [
+                        {
+                          "name": "signature",
+                          "type": "object",
+                          "raw": "{ ok: true; data: T }",
+                          "signature": {
+                            "properties": [
+                              {
+                                "key": "ok",
+                                "value": {
+                                  "name": "literal",
+                                  "value": "true",
+                                  "required": true
+                                }
+                              },
+                              {
+                                "key": "data",
+                                "value": {
+                                  "name": "unknown",
+                                  "required": true
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "signature",
+                          "type": "object",
+                          "raw": "{ ok: false; error: ErrorKey }",
+                          "signature": {
+                            "properties": [
+                              {
+                                "key": "ok",
+                                "value": {
+                                  "name": "literal",
+                                  "value": "false",
+                                  "required": true
+                                }
+                              },
+                              {
+                                "key": "error",
+                                "value": {
+                                  "name": "union",
+                                  "raw": "ValidationKey | 'unknown' | 'session_lost' | 'server' | 'too_soon' | 'week_not_allowed'",
+                                  "elements": [
+                                    {
+                                      "name": "unknown[number]",
+                                      "raw": "(typeof VALIDATION_KEYS)[number]"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'unknown'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'session_lost'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'server'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'too_soon'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'week_not_allowed'"
+                                    }
+                                  ],
+                                  "required": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "raw": "Promise<Result<unknown>>"
+                }
+              }
+            },
+            "description": ""
+          },
+          "onDelete": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(id: string, date: string, scope: PlanScope) => Promise<Result<unknown>>",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "id"
+                  },
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "date"
+                  },
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "'day' | 'every'",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'day'"
+                        },
+                        {
+                          "name": "literal",
+                          "value": "'every'"
+                        }
+                      ]
+                    },
+                    "name": "scope"
+                  }
+                ],
+                "return": {
+                  "name": "Promise",
+                  "elements": [
+                    {
+                      "name": "union",
+                      "raw": "{ ok: true; data: T } | { ok: false; error: ErrorKey }",
+                      "elements": [
+                        {
+                          "name": "signature",
+                          "type": "object",
+                          "raw": "{ ok: true; data: T }",
+                          "signature": {
+                            "properties": [
+                              {
+                                "key": "ok",
+                                "value": {
+                                  "name": "literal",
+                                  "value": "true",
+                                  "required": true
+                                }
+                              },
+                              {
+                                "key": "data",
+                                "value": {
+                                  "name": "unknown",
+                                  "required": true
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "signature",
+                          "type": "object",
+                          "raw": "{ ok: false; error: ErrorKey }",
+                          "signature": {
+                            "properties": [
+                              {
+                                "key": "ok",
+                                "value": {
+                                  "name": "literal",
+                                  "value": "false",
+                                  "required": true
+                                }
+                              },
+                              {
+                                "key": "error",
+                                "value": {
+                                  "name": "union",
+                                  "raw": "ValidationKey | 'unknown' | 'session_lost' | 'server' | 'too_soon' | 'week_not_allowed'",
+                                  "elements": [
+                                    {
+                                      "name": "unknown[number]",
+                                      "raw": "(typeof VALIDATION_KEYS)[number]"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'unknown'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'session_lost'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'server'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'too_soon'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'week_not_allowed'"
+                                    }
+                                  ],
+                                  "required": true
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "raw": "Promise<Result<unknown>>"
+                }
+              }
+            },
+            "description": ""
+          },
+          "onSaved": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "After a confirmed save or delete."
+          },
+          "onClose": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "returnFocusTo": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "HTMLElement | null",
+              "elements": [
+                {
+                  "name": "HTMLElement"
+                },
+                {
+                  "name": "null"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "initialError": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'plan_text_empty' | 'plan_end_not_after_start'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'plan_text_empty'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'plan_end_not_after_start'"
+                }
+              ]
+            },
+            "description": "Show an error on open (stories)."
+          },
+          "initialText": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "initialStart": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "initialEnd": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "screens-plan-block-sheet--new",
+          "name": "New block",
+          "snippet": "const New = () => <PlanBlockSheet\n    date=\"2026-11-30\"\n    onAdd={async () => ({ ok: true as const, data: null })}\n    onEdit={async () => ({ ok: true as const, data: null })}\n    onDelete={async () => ({ ok: true as const, data: null })}\n    onSaved={() => {}}\n    onClose={() => {}} />;"
+        },
+        {
+          "id": "screens-plan-block-sheet--edit",
+          "name": "Edit: only this day or every Monday",
+          "snippet": "const Edit = () => <PlanBlockSheet\n    date=\"2026-11-30\"\n    onAdd={async () => ({ ok: true as const, data: null })}\n    onEdit={async () => ({ ok: true as const, data: null })}\n    onDelete={async () => ({ ok: true as const, data: null })}\n    onSaved={() => {}}\n    onClose={() => {}}\n    block={{ id: 'b1', text: 'Standup', starts: '09:00:00', ends: '09:30:00', weekday: 1, on_date: null }} />;"
+        },
+        {
+          "id": "screens-plan-block-sheet--empty-text-refused",
+          "name": "Empty text refused",
+          "snippet": "const EmptyTextRefused = () => <PlanBlockSheet\n    date=\"2026-11-30\"\n    onAdd={async () => ({ ok: true as const, data: null })}\n    onEdit={async () => ({ ok: true as const, data: null })}\n    onDelete={async () => ({ ok: true as const, data: null })}\n    onSaved={() => {}}\n    onClose={() => {}}\n    initialText=\"\"\n    initialError=\"plan_text_empty\" />;"
+        },
+        {
+          "id": "screens-plan-block-sheet--end-before-start-refused",
+          "name": "End before start refused",
+          "snippet": "const EndBeforeStartRefused = () => <PlanBlockSheet\n    date=\"2026-11-30\"\n    onAdd={async () => ({ ok: true as const, data: null })}\n    onEdit={async () => ({ ok: true as const, data: null })}\n    onDelete={async () => ({ ok: true as const, data: null })}\n    onSaved={() => {}}\n    onClose={() => {}}\n    initialText=\"Deep work\"\n    initialStart=\"13:30\"\n    initialEnd=\"13:00\"\n    initialError=\"plan_end_not_after_start\" />;"
+        },
+        {
+          "id": "screens-plan-block-sheet--offline",
+          "name": "Offline",
+          "snippet": "const Offline = () => <PlanBlockSheet\n    date=\"2026-11-30\"\n    onAdd={async () => ({ ok: true as const, data: null })}\n    onEdit={async () => ({ ok: true as const, data: null })}\n    onDelete={async () => ({ ok: true as const, data: null })}\n    onSaved={() => {}}\n    onClose={() => {}}\n    block={{ id: 'b1', text: 'Standup', starts: '09:00:00', ends: '09:30:00', weekday: 1, on_date: null }}\n    connection=\"offline\" />;"
+        }
+      ],
+      "import": "import { PlanBlockSheet } from 'app';"
+    },
+    "screens-plan-tab": {
+      "id": "screens-plan-tab",
+      "name": "PlanView",
+      "path": "./src/ui/PlanScreen.stories.tsx",
+      "jsDocTags": {},
+      "description": "The Plan tab: the date's Day plan as an agenda list, with a strip of this week's Plan days (#128).",
+      "reactDocgen": {
+        "description": "The Plan tab: the date's Day plan as an agenda list, with a strip of this week's Plan days (#128).",
+        "methods": [],
+        "displayName": "PlanView",
+        "definedInFile": "/home/runner/work/daily-kaizen/daily-kaizen/app/src/ui/PlanScreen.tsx",
+        "actualName": "PlanView",
+        "exportName": "PlanView",
+        "props": {
+          "date": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "The date planned, `YYYY-MM-DD`."
+          },
+          "timeZone": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "now": {
+            "required": true,
+            "tsType": {
+              "name": "number"
+            },
+            "description": ""
+          },
+          "blocks": {
+            "required": true,
+            "tsType": {
+              "name": "unknown"
+            },
+            "description": ""
+          },
+          "skips": {
+            "required": true,
+            "tsType": {
+              "name": "unknown"
+            },
+            "description": ""
+          },
+          "entries": {
+            "required": true,
+            "tsType": {
+              "name": "unknown"
+            },
+            "description": ""
+          },
+          "planDays": {
+            "required": true,
+            "tsType": {
+              "name": "unknown"
+            },
+            "description": "Plan days, ISO 1-7."
+          },
+          "refreshedAt": {
+            "required": true,
+            "tsType": {
+              "name": "union",
+              "raw": "string | null",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "null"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "connection": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'online' | 'offline' | 'signed-out'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'online'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'offline'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'signed-out'"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'online'",
+              "computed": false
+            }
+          },
+          "loading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "actions": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{\n  createEntry: (entry: NewEntry) => Promise<Result<unknown>>;\n  addBlock: (block: NewPlanBlock) => Promise<Result<unknown>>;\n  editBlock: (id: string, date: string, fields: PlanBlockFields, scope: PlanScope) => Promise<Result<unknown>>;\n  deleteBlock: (id: string, date: string, scope: PlanScope) => Promise<Result<unknown>>;\n}",
+              "signature": {
+                "properties": [
+                  {
+                    "key": "createEntry",
+                    "value": {
+                      "name": "signature",
+                      "type": "function",
+                      "raw": "(entry: NewEntry) => Promise<Result<unknown>>",
+                      "signature": {
+                        "arguments": [
+                          {
+                            "type": {
+                              "name": "intersection",
+                              "raw": "EntryFields & Pick<Tables['entries']['Row'], 'id' | 'form_opened_at'>",
+                              "elements": [
+                                {
+                                  "name": "Pick",
+                                  "elements": [
+                                    {
+                                      "name": "signature['Tables']['entries']['Row']",
+                                      "raw": "Tables['entries']['Row']"
+                                    },
+                                    {
+                                      "name": "union",
+                                      "raw": "'text' | 'started_at' | 'ended_at' | 'time_zone'",
+                                      "elements": [
+                                        {
+                                          "name": "literal",
+                                          "value": "'text'"
+                                        },
+                                        {
+                                          "name": "literal",
+                                          "value": "'started_at'"
+                                        },
+                                        {
+                                          "name": "literal",
+                                          "value": "'ended_at'"
+                                        },
+                                        {
+                                          "name": "literal",
+                                          "value": "'time_zone'"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "raw": "Pick<Tables['entries']['Row'], 'text' | 'started_at' | 'ended_at' | 'time_zone'>"
+                                },
+                                {
+                                  "name": "Pick",
+                                  "elements": [
+                                    {
+                                      "name": "signature['Tables']['entries']['Row']",
+                                      "raw": "Tables['entries']['Row']"
+                                    },
+                                    {
+                                      "name": "union",
+                                      "raw": "'id' | 'form_opened_at'",
+                                      "elements": [
+                                        {
+                                          "name": "literal",
+                                          "value": "'id'"
+                                        },
+                                        {
+                                          "name": "literal",
+                                          "value": "'form_opened_at'"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "raw": "Pick<Tables['entries']['Row'], 'id' | 'form_opened_at'>"
+                                }
+                              ]
+                            },
+                            "name": "entry"
+                          }
+                        ],
+                        "return": {
+                          "name": "Promise",
+                          "elements": [
+                            {
+                              "name": "union",
+                              "raw": "{ ok: true; data: T } | { ok: false; error: ErrorKey }",
+                              "elements": [
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: true; data: T }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "true",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "data",
+                                        "value": {
+                                          "name": "unknown",
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: false; error: ErrorKey }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "false",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "error",
+                                        "value": {
+                                          "name": "union",
+                                          "raw": "ValidationKey | 'unknown' | 'session_lost' | 'server' | 'too_soon' | 'week_not_allowed'",
+                                          "elements": [
+                                            {
+                                              "name": "unknown[number]",
+                                              "raw": "(typeof VALIDATION_KEYS)[number]"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'unknown'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'session_lost'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'server'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'too_soon'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'week_not_allowed'"
+                                            }
+                                          ],
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "raw": "Promise<Result<unknown>>"
+                        }
+                      },
+                      "required": true
+                    }
+                  },
+                  {
+                    "key": "addBlock",
+                    "value": {
+                      "name": "signature",
+                      "type": "function",
+                      "raw": "(block: NewPlanBlock) => Promise<Result<unknown>>",
+                      "signature": {
+                        "arguments": [
+                          {
+                            "type": {
+                              "name": "intersection",
+                              "raw": "PlanBlockFields & Pick<Tables['plan_blocks']['Row'], 'id' | 'weekday' | 'on_date'>",
+                              "elements": [
+                                {
+                                  "name": "Pick",
+                                  "elements": [
+                                    {
+                                      "name": "signature['Tables']['plan_blocks']['Row']",
+                                      "raw": "Tables['plan_blocks']['Row']"
+                                    },
+                                    {
+                                      "name": "union",
+                                      "raw": "'text' | 'starts' | 'ends'",
+                                      "elements": [
+                                        {
+                                          "name": "literal",
+                                          "value": "'text'"
+                                        },
+                                        {
+                                          "name": "literal",
+                                          "value": "'starts'"
+                                        },
+                                        {
+                                          "name": "literal",
+                                          "value": "'ends'"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "raw": "Pick<Tables['plan_blocks']['Row'], 'text' | 'starts' | 'ends'>"
+                                },
+                                {
+                                  "name": "Pick",
+                                  "elements": [
+                                    {
+                                      "name": "signature['Tables']['plan_blocks']['Row']",
+                                      "raw": "Tables['plan_blocks']['Row']"
+                                    },
+                                    {
+                                      "name": "union",
+                                      "raw": "'id' | 'weekday' | 'on_date'",
+                                      "elements": [
+                                        {
+                                          "name": "literal",
+                                          "value": "'id'"
+                                        },
+                                        {
+                                          "name": "literal",
+                                          "value": "'weekday'"
+                                        },
+                                        {
+                                          "name": "literal",
+                                          "value": "'on_date'"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "raw": "Pick<Tables['plan_blocks']['Row'], 'id' | 'weekday' | 'on_date'>"
+                                }
+                              ]
+                            },
+                            "name": "block"
+                          }
+                        ],
+                        "return": {
+                          "name": "Promise",
+                          "elements": [
+                            {
+                              "name": "union",
+                              "raw": "{ ok: true; data: T } | { ok: false; error: ErrorKey }",
+                              "elements": [
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: true; data: T }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "true",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "data",
+                                        "value": {
+                                          "name": "unknown",
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: false; error: ErrorKey }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "false",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "error",
+                                        "value": {
+                                          "name": "union",
+                                          "raw": "ValidationKey | 'unknown' | 'session_lost' | 'server' | 'too_soon' | 'week_not_allowed'",
+                                          "elements": [
+                                            {
+                                              "name": "unknown[number]",
+                                              "raw": "(typeof VALIDATION_KEYS)[number]"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'unknown'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'session_lost'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'server'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'too_soon'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'week_not_allowed'"
+                                            }
+                                          ],
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "raw": "Promise<Result<unknown>>"
+                        }
+                      },
+                      "required": true
+                    }
+                  },
+                  {
+                    "key": "editBlock",
+                    "value": {
+                      "name": "signature",
+                      "type": "function",
+                      "raw": "(id: string, date: string, fields: PlanBlockFields, scope: PlanScope) => Promise<Result<unknown>>",
+                      "signature": {
+                        "arguments": [
+                          {
+                            "type": {
+                              "name": "string"
+                            },
+                            "name": "id"
+                          },
+                          {
+                            "type": {
+                              "name": "string"
+                            },
+                            "name": "date"
+                          },
+                          {
+                            "type": {
+                              "name": "Pick",
+                              "elements": [
+                                {
+                                  "name": "signature['Tables']['plan_blocks']['Row']",
+                                  "raw": "Tables['plan_blocks']['Row']"
+                                },
+                                {
+                                  "name": "union",
+                                  "raw": "'text' | 'starts' | 'ends'",
+                                  "elements": [
+                                    {
+                                      "name": "literal",
+                                      "value": "'text'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'starts'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'ends'"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "raw": "Pick<Tables['plan_blocks']['Row'], 'text' | 'starts' | 'ends'>"
+                            },
+                            "name": "fields"
+                          },
+                          {
+                            "type": {
+                              "name": "union",
+                              "raw": "'day' | 'every'",
+                              "elements": [
+                                {
+                                  "name": "literal",
+                                  "value": "'day'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'every'"
+                                }
+                              ]
+                            },
+                            "name": "scope"
+                          }
+                        ],
+                        "return": {
+                          "name": "Promise",
+                          "elements": [
+                            {
+                              "name": "union",
+                              "raw": "{ ok: true; data: T } | { ok: false; error: ErrorKey }",
+                              "elements": [
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: true; data: T }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "true",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "data",
+                                        "value": {
+                                          "name": "unknown",
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: false; error: ErrorKey }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "false",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "error",
+                                        "value": {
+                                          "name": "union",
+                                          "raw": "ValidationKey | 'unknown' | 'session_lost' | 'server' | 'too_soon' | 'week_not_allowed'",
+                                          "elements": [
+                                            {
+                                              "name": "unknown[number]",
+                                              "raw": "(typeof VALIDATION_KEYS)[number]"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'unknown'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'session_lost'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'server'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'too_soon'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'week_not_allowed'"
+                                            }
+                                          ],
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "raw": "Promise<Result<unknown>>"
+                        }
+                      },
+                      "required": true
+                    }
+                  },
+                  {
+                    "key": "deleteBlock",
+                    "value": {
+                      "name": "signature",
+                      "type": "function",
+                      "raw": "(id: string, date: string, scope: PlanScope) => Promise<Result<unknown>>",
+                      "signature": {
+                        "arguments": [
+                          {
+                            "type": {
+                              "name": "string"
+                            },
+                            "name": "id"
+                          },
+                          {
+                            "type": {
+                              "name": "string"
+                            },
+                            "name": "date"
+                          },
+                          {
+                            "type": {
+                              "name": "union",
+                              "raw": "'day' | 'every'",
+                              "elements": [
+                                {
+                                  "name": "literal",
+                                  "value": "'day'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'every'"
+                                }
+                              ]
+                            },
+                            "name": "scope"
+                          }
+                        ],
+                        "return": {
+                          "name": "Promise",
+                          "elements": [
+                            {
+                              "name": "union",
+                              "raw": "{ ok: true; data: T } | { ok: false; error: ErrorKey }",
+                              "elements": [
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: true; data: T }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "true",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "data",
+                                        "value": {
+                                          "name": "unknown",
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: false; error: ErrorKey }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "false",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "error",
+                                        "value": {
+                                          "name": "union",
+                                          "raw": "ValidationKey | 'unknown' | 'session_lost' | 'server' | 'too_soon' | 'week_not_allowed'",
+                                          "elements": [
+                                            {
+                                              "name": "unknown[number]",
+                                              "raw": "(typeof VALIDATION_KEYS)[number]"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'unknown'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'session_lost'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'server'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'too_soon'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'week_not_allowed'"
+                                            }
+                                          ],
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "raw": "Promise<Result<unknown>>"
+                        }
+                      },
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "onPickDay": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(date: string) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "date"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "initialSheet": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'new' | string",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'new'"
+                },
+                {
+                  "name": "string"
+                }
+              ]
+            },
+            "description": "Start with the New block sheet or a block's editor open (stories)."
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "screens-plan-tab--today",
+          "name": "Today",
+          "snippet": "const Today = () => <PlanView\n    date=\"2026-11-30\"\n    timeZone=\"UTC\"\n    now={Date.parse('2026-11-30T10:20:00Z')}\n    blocks={[\n      block('a', 'Standup', '09:00:00', '09:30:00'),\n      block('b', 'Deep work: design doc', '09:30:00', '10:00:00'),\n      block('c', 'Review PRs', '10:30:00', '11:00:00'),\n      block('d', 'Planning', '14:00:00', '15:00:00', { weekday: null, on_date: '2026-11-30' }),\n    ]}\n    skips={[]}\n    planDays={[1, 2, 3, 4, 5]}\n    entries={[{\n      id: 'e1', text: 'Standup', started_at: '2026-11-30T09:00:00Z', ended_at: '2026-11-30T09:30:00Z', created_at: '2026-11-30T09:30:00Z',\n      time_zone: 'UTC', category_id: null, tag_source: null, suggested_category_id: null, tagging_gave_up_at: null,\n    }]}\n    refreshedAt=\"2026-11-30T10:15:00Z\"\n    onPickDay={() => {}}\n    actions={{ createEntry: ok, addBlock: ok, editBlock: ok, deleteBlock: ok }} />;",
+          "warning": "Incomplete snippet: `block`, `ok` could not be resolved statically."
+        },
+        {
+          "id": "screens-plan-tab--no-plan-yet",
+          "name": "No plan yet",
+          "snippet": "const NoPlanYet = () => <PlanView\n    date=\"2026-11-30\"\n    timeZone=\"UTC\"\n    now={Date.parse('2026-11-30T10:20:00Z')}\n    blocks={[]}\n    skips={[]}\n    planDays={[1, 2, 3, 4, 5]}\n    entries={[{\n      id: 'e1', text: 'Standup', started_at: '2026-11-30T09:00:00Z', ended_at: '2026-11-30T09:30:00Z', created_at: '2026-11-30T09:30:00Z',\n      time_zone: 'UTC', category_id: null, tag_source: null, suggested_category_id: null, tagging_gave_up_at: null,\n    }]}\n    refreshedAt=\"2026-11-30T10:15:00Z\"\n    onPickDay={() => {}}\n    actions={{ createEntry: ok, addBlock: ok, editBlock: ok, deleteBlock: ok }} />;",
+          "warning": "Incomplete snippet: `ok` could not be resolved statically."
+        },
+        {
+          "id": "screens-plan-tab--offline",
+          "name": "Offline",
+          "snippet": "const Offline = () => <PlanView\n    date=\"2026-11-30\"\n    timeZone=\"UTC\"\n    now={Date.parse('2026-11-30T10:20:00Z')}\n    blocks={[\n      block('a', 'Standup', '09:00:00', '09:30:00'),\n      block('b', 'Deep work: design doc', '09:30:00', '10:00:00'),\n      block('c', 'Review PRs', '10:30:00', '11:00:00'),\n      block('d', 'Planning', '14:00:00', '15:00:00', { weekday: null, on_date: '2026-11-30' }),\n    ]}\n    skips={[]}\n    planDays={[1, 2, 3, 4, 5]}\n    entries={[{\n      id: 'e1', text: 'Standup', started_at: '2026-11-30T09:00:00Z', ended_at: '2026-11-30T09:30:00Z', created_at: '2026-11-30T09:30:00Z',\n      time_zone: 'UTC', category_id: null, tag_source: null, suggested_category_id: null, tagging_gave_up_at: null,\n    }]}\n    refreshedAt=\"2026-11-30T10:15:00Z\"\n    onPickDay={() => {}}\n    actions={{ createEntry: ok, addBlock: ok, editBlock: ok, deleteBlock: ok }}\n    connection=\"offline\" />;",
+          "warning": "Incomplete snippet: `block`, `ok` could not be resolved statically."
+        }
+      ],
+      "import": "import { PlanView } from 'app';"
+    },
     "screens-3-settings": {
       "id": "screens-3-settings",
       "name": "SettingsView",
@@ -2993,7 +4504,7 @@
             "tsType": {
               "name": "signature",
               "type": "object",
-              "raw": "{ push?: boolean; hours?: boolean; nudge?: boolean; speed?: boolean }",
+              "raw": "{ push?: boolean; hours?: boolean; nudge?: boolean; speed?: boolean; plan?: boolean }",
               "signature": {
                 "properties": [
                   {
@@ -3019,6 +4530,13 @@
                   },
                   {
                     "key": "speed",
+                    "value": {
+                      "name": "boolean",
+                      "required": false
+                    }
+                  },
+                  {
+                    "key": "plan",
                     "value": {
                       "name": "boolean",
                       "required": false
@@ -3109,6 +4627,34 @@
               "name": "boolean"
             },
             "description": "The Server refused the gap (`nudge_gap_out_of_range`)."
+          },
+          "planDays": {
+            "required": false,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "number"
+                }
+              ],
+              "raw": "number[]"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[1, 2, 3, 4, 5]",
+              "computed": false
+            }
+          },
+          "headsUp": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "10",
+              "computed": false
+            }
           },
           "saving": {
             "required": false,
@@ -3245,6 +4791,64 @@
             }
           },
           "onNudgeHours": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(v: number) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "number"
+                    },
+                    "name": "v"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "() => {}",
+              "computed": false
+            }
+          },
+          "onPlanDays": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(v: number[]) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "Array",
+                      "elements": [
+                        {
+                          "name": "number"
+                        }
+                      ],
+                      "raw": "number[]"
+                    },
+                    "name": "v"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "() => {}",
+              "computed": false
+            }
+          },
+          "onHeadsUp": {
             "required": false,
             "tsType": {
               "name": "signature",
@@ -3594,6 +5198,16 @@
           "id": "screens-3-settings--coach-note-empty",
           "name": "What the coach remembers: nothing yet",
           "snippet": "const CoachNoteEmpty = () => <SettingsView\n    fab={<LogFab onOpen={() => {}} />}\n    coachNote={null}\n    onCoachNote={() => new Promise<{ ok: true; data: null }>((res) => setTimeout(() => res({ ok: true, data: null }), 600))} />;"
+        },
+        {
+          "id": "screens-3-settings--plan-default",
+          "name": "Plan: Plan days and Heads-up",
+          "snippet": "const PlanDefault = () => <SettingsView fab={<LogFab onOpen={() => {}} />} />;"
+        },
+        {
+          "id": "screens-3-settings--plan-heads-up-off-saturday-on",
+          "name": "Plan: Heads-up off, Saturday on",
+          "snippet": "const PlanHeadsUpOffSaturdayOn = () => <SettingsView\n    fab={<LogFab onOpen={() => {}} />}\n    planDays={[1, 2, 3, 4, 5, 6]}\n    headsUp={0} />;"
         }
       ],
       "import": "import { LogFab, SettingsView } from 'app';\nimport { LogFab } from './LogFab';"
@@ -3867,6 +5481,746 @@
           }
         }
       ]
+    },
+    "screens-week-plan": {
+      "id": "screens-week-plan",
+      "name": "WeekPlanView",
+      "path": "./src/ui/WeekPlanScreen.stories.tsx",
+      "jsDocTags": {},
+      "description": "The Week plan (`/plan/week`): the repeating plan per Plan day, with \"Copy <day> to…\" (#128).",
+      "reactDocgen": {
+        "description": "The Week plan (`/plan/week`): the repeating plan per Plan day, with \"Copy <day> to…\" (#128).",
+        "methods": [],
+        "displayName": "WeekPlanView",
+        "definedInFile": "/home/runner/work/daily-kaizen/daily-kaizen/app/src/ui/WeekPlanScreen.tsx",
+        "actualName": "WeekPlanView",
+        "exportName": "WeekPlanView",
+        "props": {
+          "timeZone": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'UTC'",
+              "computed": false
+            }
+          },
+          "blocks": {
+            "required": true,
+            "tsType": {
+              "name": "unknown"
+            },
+            "description": ""
+          },
+          "planDays": {
+            "required": true,
+            "tsType": {
+              "name": "unknown"
+            },
+            "description": "Plan days, ISO 1-7."
+          },
+          "refreshedAt": {
+            "required": true,
+            "tsType": {
+              "name": "union",
+              "raw": "string | null",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "null"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "connection": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'online' | 'offline' | 'signed-out'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'online'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'offline'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'signed-out'"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'online'",
+              "computed": false
+            }
+          },
+          "loading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "actions": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{\n  addBlock: (block: NewPlanBlock) => Promise<Result<unknown>>;\n  editBlock: (id: string, date: string, fields: PlanBlockFields, scope: PlanScope) => Promise<Result<unknown>>;\n  deleteBlock: (id: string, date: string, scope: PlanScope) => Promise<Result<unknown>>;\n  copyDay: (from: number, to: number[], blocks: readonly PlanBlockRow[]) => Promise<Result<unknown>>;\n}",
+              "signature": {
+                "properties": [
+                  {
+                    "key": "addBlock",
+                    "value": {
+                      "name": "signature",
+                      "type": "function",
+                      "raw": "(block: NewPlanBlock) => Promise<Result<unknown>>",
+                      "signature": {
+                        "arguments": [
+                          {
+                            "type": {
+                              "name": "intersection",
+                              "raw": "PlanBlockFields & Pick<Tables['plan_blocks']['Row'], 'id' | 'weekday' | 'on_date'>",
+                              "elements": [
+                                {
+                                  "name": "Pick",
+                                  "elements": [
+                                    {
+                                      "name": "signature['Tables']['plan_blocks']['Row']",
+                                      "raw": "Tables['plan_blocks']['Row']"
+                                    },
+                                    {
+                                      "name": "union",
+                                      "raw": "'text' | 'starts' | 'ends'",
+                                      "elements": [
+                                        {
+                                          "name": "literal",
+                                          "value": "'text'"
+                                        },
+                                        {
+                                          "name": "literal",
+                                          "value": "'starts'"
+                                        },
+                                        {
+                                          "name": "literal",
+                                          "value": "'ends'"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "raw": "Pick<Tables['plan_blocks']['Row'], 'text' | 'starts' | 'ends'>"
+                                },
+                                {
+                                  "name": "Pick",
+                                  "elements": [
+                                    {
+                                      "name": "signature['Tables']['plan_blocks']['Row']",
+                                      "raw": "Tables['plan_blocks']['Row']"
+                                    },
+                                    {
+                                      "name": "union",
+                                      "raw": "'id' | 'weekday' | 'on_date'",
+                                      "elements": [
+                                        {
+                                          "name": "literal",
+                                          "value": "'id'"
+                                        },
+                                        {
+                                          "name": "literal",
+                                          "value": "'weekday'"
+                                        },
+                                        {
+                                          "name": "literal",
+                                          "value": "'on_date'"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "raw": "Pick<Tables['plan_blocks']['Row'], 'id' | 'weekday' | 'on_date'>"
+                                }
+                              ]
+                            },
+                            "name": "block"
+                          }
+                        ],
+                        "return": {
+                          "name": "Promise",
+                          "elements": [
+                            {
+                              "name": "union",
+                              "raw": "{ ok: true; data: T } | { ok: false; error: ErrorKey }",
+                              "elements": [
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: true; data: T }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "true",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "data",
+                                        "value": {
+                                          "name": "unknown",
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: false; error: ErrorKey }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "false",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "error",
+                                        "value": {
+                                          "name": "union",
+                                          "raw": "ValidationKey | 'unknown' | 'session_lost' | 'server' | 'too_soon' | 'week_not_allowed'",
+                                          "elements": [
+                                            {
+                                              "name": "unknown[number]",
+                                              "raw": "(typeof VALIDATION_KEYS)[number]"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'unknown'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'session_lost'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'server'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'too_soon'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'week_not_allowed'"
+                                            }
+                                          ],
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "raw": "Promise<Result<unknown>>"
+                        }
+                      },
+                      "required": true
+                    }
+                  },
+                  {
+                    "key": "editBlock",
+                    "value": {
+                      "name": "signature",
+                      "type": "function",
+                      "raw": "(id: string, date: string, fields: PlanBlockFields, scope: PlanScope) => Promise<Result<unknown>>",
+                      "signature": {
+                        "arguments": [
+                          {
+                            "type": {
+                              "name": "string"
+                            },
+                            "name": "id"
+                          },
+                          {
+                            "type": {
+                              "name": "string"
+                            },
+                            "name": "date"
+                          },
+                          {
+                            "type": {
+                              "name": "Pick",
+                              "elements": [
+                                {
+                                  "name": "signature['Tables']['plan_blocks']['Row']",
+                                  "raw": "Tables['plan_blocks']['Row']"
+                                },
+                                {
+                                  "name": "union",
+                                  "raw": "'text' | 'starts' | 'ends'",
+                                  "elements": [
+                                    {
+                                      "name": "literal",
+                                      "value": "'text'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'starts'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'ends'"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "raw": "Pick<Tables['plan_blocks']['Row'], 'text' | 'starts' | 'ends'>"
+                            },
+                            "name": "fields"
+                          },
+                          {
+                            "type": {
+                              "name": "union",
+                              "raw": "'day' | 'every'",
+                              "elements": [
+                                {
+                                  "name": "literal",
+                                  "value": "'day'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'every'"
+                                }
+                              ]
+                            },
+                            "name": "scope"
+                          }
+                        ],
+                        "return": {
+                          "name": "Promise",
+                          "elements": [
+                            {
+                              "name": "union",
+                              "raw": "{ ok: true; data: T } | { ok: false; error: ErrorKey }",
+                              "elements": [
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: true; data: T }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "true",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "data",
+                                        "value": {
+                                          "name": "unknown",
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: false; error: ErrorKey }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "false",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "error",
+                                        "value": {
+                                          "name": "union",
+                                          "raw": "ValidationKey | 'unknown' | 'session_lost' | 'server' | 'too_soon' | 'week_not_allowed'",
+                                          "elements": [
+                                            {
+                                              "name": "unknown[number]",
+                                              "raw": "(typeof VALIDATION_KEYS)[number]"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'unknown'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'session_lost'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'server'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'too_soon'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'week_not_allowed'"
+                                            }
+                                          ],
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "raw": "Promise<Result<unknown>>"
+                        }
+                      },
+                      "required": true
+                    }
+                  },
+                  {
+                    "key": "deleteBlock",
+                    "value": {
+                      "name": "signature",
+                      "type": "function",
+                      "raw": "(id: string, date: string, scope: PlanScope) => Promise<Result<unknown>>",
+                      "signature": {
+                        "arguments": [
+                          {
+                            "type": {
+                              "name": "string"
+                            },
+                            "name": "id"
+                          },
+                          {
+                            "type": {
+                              "name": "string"
+                            },
+                            "name": "date"
+                          },
+                          {
+                            "type": {
+                              "name": "union",
+                              "raw": "'day' | 'every'",
+                              "elements": [
+                                {
+                                  "name": "literal",
+                                  "value": "'day'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'every'"
+                                }
+                              ]
+                            },
+                            "name": "scope"
+                          }
+                        ],
+                        "return": {
+                          "name": "Promise",
+                          "elements": [
+                            {
+                              "name": "union",
+                              "raw": "{ ok: true; data: T } | { ok: false; error: ErrorKey }",
+                              "elements": [
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: true; data: T }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "true",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "data",
+                                        "value": {
+                                          "name": "unknown",
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: false; error: ErrorKey }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "false",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "error",
+                                        "value": {
+                                          "name": "union",
+                                          "raw": "ValidationKey | 'unknown' | 'session_lost' | 'server' | 'too_soon' | 'week_not_allowed'",
+                                          "elements": [
+                                            {
+                                              "name": "unknown[number]",
+                                              "raw": "(typeof VALIDATION_KEYS)[number]"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'unknown'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'session_lost'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'server'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'too_soon'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'week_not_allowed'"
+                                            }
+                                          ],
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "raw": "Promise<Result<unknown>>"
+                        }
+                      },
+                      "required": true
+                    }
+                  },
+                  {
+                    "key": "copyDay",
+                    "value": {
+                      "name": "signature",
+                      "type": "function",
+                      "raw": "(from: number, to: number[], blocks: readonly PlanBlockRow[]) => Promise<Result<unknown>>",
+                      "signature": {
+                        "arguments": [
+                          {
+                            "type": {
+                              "name": "number"
+                            },
+                            "name": "from"
+                          },
+                          {
+                            "type": {
+                              "name": "Array",
+                              "elements": [
+                                {
+                                  "name": "number"
+                                }
+                              ],
+                              "raw": "number[]"
+                            },
+                            "name": "to"
+                          },
+                          {
+                            "type": {
+                              "name": "unknown"
+                            },
+                            "name": "blocks"
+                          }
+                        ],
+                        "return": {
+                          "name": "Promise",
+                          "elements": [
+                            {
+                              "name": "union",
+                              "raw": "{ ok: true; data: T } | { ok: false; error: ErrorKey }",
+                              "elements": [
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: true; data: T }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "true",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "data",
+                                        "value": {
+                                          "name": "unknown",
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "signature",
+                                  "type": "object",
+                                  "raw": "{ ok: false; error: ErrorKey }",
+                                  "signature": {
+                                    "properties": [
+                                      {
+                                        "key": "ok",
+                                        "value": {
+                                          "name": "literal",
+                                          "value": "false",
+                                          "required": true
+                                        }
+                                      },
+                                      {
+                                        "key": "error",
+                                        "value": {
+                                          "name": "union",
+                                          "raw": "ValidationKey | 'unknown' | 'session_lost' | 'server' | 'too_soon' | 'week_not_allowed'",
+                                          "elements": [
+                                            {
+                                              "name": "unknown[number]",
+                                              "raw": "(typeof VALIDATION_KEYS)[number]"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'unknown'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'session_lost'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'server'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'too_soon'"
+                                            },
+                                            {
+                                              "name": "literal",
+                                              "value": "'week_not_allowed'"
+                                            }
+                                          ],
+                                          "required": true
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "raw": "Promise<Result<unknown>>"
+                        }
+                      },
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "initialDay": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": "Weekday selected first (ISO 1-7); default the first Plan day."
+          },
+          "initialSheet": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'new' | 'copy'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'new'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'copy'"
+                }
+              ]
+            },
+            "description": "Start with the New block sheet or the copy picker open (stories)."
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "screens-week-plan--monday",
+          "name": "Monday",
+          "snippet": "const Monday = () => <WeekPlanView\n    blocks={[\n      block('a', 'Standup', '09:00:00', '09:30:00'),\n      block('b', 'Deep work: design doc', '09:30:00', '11:00:00'),\n      block('c', 'Review PRs', '14:00:00', '15:00:00'),\n      block('d', 'Weekend run', '08:00:00', '09:00:00', 6),\n    ]}\n    planDays={[1, 2, 3, 4, 5]}\n    refreshedAt=\"2026-11-30T10:15:00Z\"\n    actions={{ addBlock: ok, editBlock: ok, deleteBlock: ok, copyDay: ok }} />;",
+          "warning": "Incomplete snippet: `block`, `ok` could not be resolved statically."
+        },
+        {
+          "id": "screens-week-plan--empty-day",
+          "name": "Tuesday (empty)",
+          "snippet": "const EmptyDay = () => <WeekPlanView\n    blocks={[\n      block('a', 'Standup', '09:00:00', '09:30:00'),\n      block('b', 'Deep work: design doc', '09:30:00', '11:00:00'),\n      block('c', 'Review PRs', '14:00:00', '15:00:00'),\n      block('d', 'Weekend run', '08:00:00', '09:00:00', 6),\n    ]}\n    planDays={[1, 2, 3, 4, 5]}\n    refreshedAt=\"2026-11-30T10:15:00Z\"\n    actions={{ addBlock: ok, editBlock: ok, deleteBlock: ok, copyDay: ok }}\n    initialDay={2} />;",
+          "warning": "Incomplete snippet: `block`, `ok` could not be resolved statically."
+        },
+        {
+          "id": "screens-week-plan--saturday-on",
+          "name": "Saturday On",
+          "snippet": "const SaturdayOn = () => <WeekPlanView\n    blocks={[\n      block('a', 'Standup', '09:00:00', '09:30:00'),\n      block('b', 'Deep work: design doc', '09:30:00', '11:00:00'),\n      block('c', 'Review PRs', '14:00:00', '15:00:00'),\n      block('d', 'Weekend run', '08:00:00', '09:00:00', 6),\n    ]}\n    planDays={[1, 2, 3, 4, 5, 6]}\n    refreshedAt=\"2026-11-30T10:15:00Z\"\n    actions={{ addBlock: ok, editBlock: ok, deleteBlock: ok, copyDay: ok }}\n    initialDay={6} />;",
+          "warning": "Incomplete snippet: `block`, `ok` could not be resolved statically."
+        },
+        {
+          "id": "screens-week-plan--copy-picker",
+          "name": "Copy Picker",
+          "snippet": "const CopyPicker = () => <WeekPlanView\n    blocks={[\n      block('a', 'Standup', '09:00:00', '09:30:00'),\n      block('b', 'Deep work: design doc', '09:30:00', '11:00:00'),\n      block('c', 'Review PRs', '14:00:00', '15:00:00'),\n      block('d', 'Weekend run', '08:00:00', '09:00:00', 6),\n    ]}\n    planDays={[1, 2, 3, 4, 5]}\n    refreshedAt=\"2026-11-30T10:15:00Z\"\n    actions={{ addBlock: ok, editBlock: ok, deleteBlock: ok, copyDay: ok }}\n    initialSheet=\"copy\" />;",
+          "warning": "Incomplete snippet: `block`, `ok` could not be resolved statically."
+        },
+        {
+          "id": "screens-week-plan--offline",
+          "name": "Offline",
+          "snippet": "const Offline = () => <WeekPlanView\n    blocks={[\n      block('a', 'Standup', '09:00:00', '09:30:00'),\n      block('b', 'Deep work: design doc', '09:30:00', '11:00:00'),\n      block('c', 'Review PRs', '14:00:00', '15:00:00'),\n      block('d', 'Weekend run', '08:00:00', '09:00:00', 6),\n    ]}\n    planDays={[1, 2, 3, 4, 5]}\n    refreshedAt=\"2026-11-30T10:15:00Z\"\n    actions={{ addBlock: ok, editBlock: ok, deleteBlock: ok, copyDay: ok }}\n    connection=\"offline\" />;",
+          "warning": "Incomplete snippet: `block`, `ok` could not be resolved statically."
+        }
+      ],
+      "import": "import { WeekPlanView } from 'app';"
     },
     "screens-2-week": {
       "id": "screens-2-week",
@@ -4851,36 +7205,72 @@
                   "name": "Pick",
                   "elements": [
                     {
-                      "name": "Pick",
+                      "name": "intersection",
+                      "raw": "Pick<Tables['settings']['Row'], 'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'> &\n// Optional until every fixture carries them; a refresh always stores them.\nPartial<Pick<Tables['settings']['Row'], 'plan_weekdays' | 'heads_up_minutes'>>",
                       "elements": [
                         {
-                          "name": "signature['Tables']['settings']['Row']",
-                          "raw": "Tables['settings']['Row']"
-                        },
-                        {
-                          "name": "union",
-                          "raw": "'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'",
+                          "name": "Pick",
                           "elements": [
                             {
-                              "name": "literal",
-                              "value": "'time_zone'"
+                              "name": "signature['Tables']['settings']['Row']",
+                              "raw": "Tables['settings']['Row']"
                             },
                             {
-                              "name": "literal",
-                              "value": "'quiet_start'"
-                            },
-                            {
-                              "name": "literal",
-                              "value": "'quiet_end'"
-                            },
-                            {
-                              "name": "literal",
-                              "value": "'nudge_gap_hours'"
+                              "name": "union",
+                              "raw": "'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'",
+                              "elements": [
+                                {
+                                  "name": "literal",
+                                  "value": "'time_zone'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'quiet_start'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'quiet_end'"
+                                },
+                                {
+                                  "name": "literal",
+                                  "value": "'nudge_gap_hours'"
+                                }
+                              ]
                             }
-                          ]
+                          ],
+                          "raw": "Pick<Tables['settings']['Row'], 'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'>"
+                        },
+                        {
+                          "name": "Partial",
+                          "elements": [
+                            {
+                              "name": "Pick",
+                              "elements": [
+                                {
+                                  "name": "signature['Tables']['settings']['Row']",
+                                  "raw": "Tables['settings']['Row']"
+                                },
+                                {
+                                  "name": "union",
+                                  "raw": "'plan_weekdays' | 'heads_up_minutes'",
+                                  "elements": [
+                                    {
+                                      "name": "literal",
+                                      "value": "'plan_weekdays'"
+                                    },
+                                    {
+                                      "name": "literal",
+                                      "value": "'heads_up_minutes'"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "raw": "Pick<Tables['settings']['Row'], 'plan_weekdays' | 'heads_up_minutes'>"
+                            }
+                          ],
+                          "raw": "Partial<Pick<Tables['settings']['Row'], 'plan_weekdays' | 'heads_up_minutes'>>"
                         }
-                      ],
-                      "raw": "Pick<Tables['settings']['Row'], 'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'>"
+                      ]
                     },
                     {
                       "name": "union",
@@ -5602,6 +7992,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 774
+    "durationMs": 1392
   }
 }
