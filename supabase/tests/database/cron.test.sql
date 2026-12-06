@@ -7,7 +7,7 @@ select seed_account('00000000-0000-0000-0000-0000000000a1');
 
 -- Jobs
 select is((select schedule from cron.job where jobname = 'tagging-check'), '*/15 * * * *', 'Tagging check every 15 min');
-select is((select schedule from cron.job where jobname = 'notification-check'), '*/5 * * * *', 'Notification check every 5 min');
+select is((select schedule from cron.job where jobname = 'notification-check'), '* * * * *', 'Notification check every minute');
 select is((select command from cron.job where jobname = 'tagging-check'), 'select public.post_job(''tag_entries_url'')', 'Tagging check posts to tag_entries_url');
 select is((select command from cron.job where jobname = 'notification-check'), 'select public.post_job(''send_notifications_url'')', 'Notification check posts to send_notifications_url');
 select is((select count(*)::int from cron.job where jobname in ('tagging-check', 'notification-check') and active), 2, 'both jobs active');

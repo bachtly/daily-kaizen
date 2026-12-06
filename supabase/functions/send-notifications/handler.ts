@@ -41,7 +41,7 @@ export async function handle(req: Request, d: HandlerDeps): Promise<Response> {
         pushDeps: { fetchFn: d.fetchFn, ...d.pushDeps },
       });
       console.log(
-        `send-notifications: nudges=${counts.nudges} review_reminders=${counts.review_reminders}`,
+        `send-notifications: nudges=${counts.nudges} review_reminders=${counts.review_reminders} heads_ups=${counts.heads_ups}`,
       );
     } catch (e) {
       console.error(`send-notifications: job failed: ${(e as Error).message}`);

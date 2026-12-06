@@ -1,6 +1,6 @@
 import { assertEquals } from "@std/assert";
 import { handle, type HandlerDeps } from "./handler.ts";
-import { localTime } from "./notify.ts";
+import { headsUpMessage, localTime } from "./notify.ts";
 import type { ClaimedNotification, NotifyDb } from "./types.ts";
 
 const ENV: Record<string, string> = {
@@ -43,6 +43,8 @@ function setup(rows: ClaimedNotification[], opts: {
       return Promise.resolve(rows);
     },
     getTimeZone: () => Promise.resolve("Asia/Ho_Chi_Minh"),
+    getHeadsUp: () =>
+      Promise.resolve({ text: "Design doc", starts: "09:00:00", ends: "11:00:00", minutes: 10 }),
     getUserEmail: () =>
       Promise.resolve(opts.email === undefined ? "me@example.com" : opts.email),
     getSubscriptions: () =>
@@ -168,4 +170,16 @@ Deno.test("localTime formats in the user's zone", () => {
   assertEquals(localTime("2026-11-08T07:10:00Z", null), null);
   assertEquals(localTime("garbage", "Asia/Ho_Chi_Minh"), null);
   assertEquals(localTime("2026-11-08T07:10:00Z", "Not/AZone"), null);
+});
+
+Deno.test("a claimed heads-up pushes the block, with /plan as the link", async () => {
+  const t = setup([{ user_id: "u1", kind: "heads_up", about: "b1/2026-11-30" }]);
+  await t.call();
+  await t.done();
+  assertEquals(t.sent.map((s) => s.url), ["https://push.example/1"]);
+  assertEquals(headsUpMessage({ text: "Design doc", starts: "09:00:00", ends: "11:00:00", minutes: 10 }), {
+    title: "Design doc",
+    body: "09:00–11:00 · in 10 min",
+    path: "/plan",
+  });
 });

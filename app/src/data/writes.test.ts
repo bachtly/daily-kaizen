@@ -312,6 +312,53 @@ describe('reviewDone, settings, push', () => {
   });
 });
 
+describe('Plan writes (#128)', () => {
+  it('addPlanBlock upserts ignoring a duplicate id and refreshes', async () => {
+    const block = { id: 'p1', text: 'Deep work', starts: '09:00', ends: '11:00', weekday: 1, on_date: null };
+    expect((await w.addPlanBlock(block)).ok).toBe(true);
+    expect(calls[0]).toMatchObject({ table: 'plan_blocks', op: 'upsert' });
+    expect(calls[0].args).toEqual([block, { onConflict: 'id', ignoreDuplicates: true }]);
+    expect(refresh).toHaveBeenCalled();
+  });
+  it('edit and delete are rpcs with the scope and send no table update or delete', async () => {
+    await w.editPlanBlock('p1', '2026-11-30', { text: 'X', starts: '09:00', ends: '10:00' }, 'day');
+    await w.deletePlanBlock('p1', '2026-11-30', 'every');
+    expect(rpcCalls).toEqual([
+      { name: 'edit_plan_block', args: { p_id: 'p1', p_date: '2026-11-30', p_text: 'X', p_starts: '09:00', p_ends: '10:00', p_scope: 'day' } },
+      { name: 'delete_plan_block', args: { p_id: 'p1', p_date: '2026-11-30', p_scope: 'every' } },
+    ]);
+    expect(calls.filter((c) => c.op === 'update' || c.op === 'delete')).toHaveLength(0);
+  });
+  it('maps a plan check error', async () => {
+    rpcReply = { data: null, error: { message: 'plan_end_not_after_start' }, status: 400 };
+    expect(await w.editPlanBlock('p1', '2026-11-30', { text: 'X', starts: '10:00', ends: '09:00' }, 'every')).toEqual({ ok: false, error: 'plan_end_not_after_start' });
+    rpcReply = { data: {}, error: null, status: 200 };
+  });
+  it('copyDay inserts the weekly blocks of one weekday as new blocks on the others', async () => {
+    const blocks = [
+      { text: 'A', starts: '09:00', ends: '10:00', weekday: 1, on_date: null },
+      { text: 'one-off', starts: '09:00', ends: '10:00', weekday: null, on_date: '2026-11-30' },
+      { text: 'Tue', starts: '09:00', ends: '10:00', weekday: 2, on_date: null },
+    ];
+    let n = 0;
+    expect((await w.copyDay(1, [1, 2, 3], blocks, () => `n${++n}`)).ok).toBe(true);
+    expect(calls[0]).toMatchObject({ table: 'plan_blocks', op: 'upsert' });
+    expect(calls[0].args[0]).toEqual([
+      { id: 'n1', text: 'A', starts: '09:00', ends: '10:00', weekday: 2, on_date: null },
+      { id: 'n2', text: 'A', starts: '09:00', ends: '10:00', weekday: 3, on_date: null },
+    ]);
+  });
+  it('copyDay with nothing to copy sends nothing', async () => {
+    expect((await w.copyDay(5, [1], [])).ok).toBe(true);
+    expect(calls).toHaveLength(0);
+  });
+  it('savePlanSettings sends plan_weekdays and heads_up_minutes filtered by user_id', async () => {
+    await w.savePlanSettings({ plan_weekdays: [1, 2, 6], heads_up_minutes: 0 });
+    expect(calls[0]).toMatchObject({ table: 'settings', op: 'update', filter: ['user_id', 'u1'] });
+    expect(calls[0].args[0]).toEqual({ plan_weekdays: [1, 2, 6], heads_up_minutes: 0 });
+  });
+});
+
 describe('after a confirmed write', () => {
   it('a failing refresh does not fail the write', async () => {
     refresh.mockRejectedValueOnce(new Error('offline'));

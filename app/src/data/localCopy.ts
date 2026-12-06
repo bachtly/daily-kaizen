@@ -3,6 +3,10 @@ import {
   CATEGORY_COLUMNS,
   COACH_NOTE_COLUMNS,
   INSIGHT_COLUMNS,
+  PLAN_BLOCK_COLUMNS,
+  PLAN_SKIP_COLUMNS,
+  type PlanBlockRow,
+  type PlanSkipRow,
   SUMMARY_COLUMNS,
   db,
   ENTRY_COLUMNS,
@@ -46,6 +50,9 @@ export type LocalCopy = {
   insights?: InsightRow[];
   /** Weekly summaries for the trend, up to 9 weeks before this one; same note */
   summaries?: SummaryRow[];
+  /** Plan blocks and skips (#128); same note as `activities` */
+  planBlocks?: PlanBlockRow[];
+  planSkips?: PlanSkipRow[];
   /** The current coach note; null when there is none */
   coachNote?: CoachNoteRow | null;
   /** ISO time of the last successful refresh; null when there is no Local copy yet */
@@ -65,7 +72,7 @@ const shiftDays = (date: string, days: number) => {
 let inFlight: Promise<Result<{ refreshedAt: string }>> | null = null;
 
 /**
- * Ten reads in parallel (04-api, #80); the Local copy is replaced, in one transaction, only when all succeed.
+ * Twelve reads in parallel (04-api, #80); the Local copy is replaced, in one transaction, only when all succeed.
  * Concurrent calls share one refresh. Records the duration (success only) for the NFR-3 report.
  */
 export function refresh(window: RefreshWindow): Promise<Result<{ refreshedAt: string }>> {
@@ -77,7 +84,7 @@ export function refresh(window: RefreshWindow): Promise<Result<{ refreshedAt: st
 
 async function doRefresh({ since, sinceDate }: RefreshWindow): Promise<Result<{ refreshedAt: string }>> {
   const started = performance.now();
-  const [entries, categories, activities, slots, targets, settings, reviews, insights, summaries, notes] = await Promise.all([
+  const [entries, categories, activities, slots, targets, settings, reviews, insights, summaries, notes, planBlocks, planSkips] = await Promise.all([
     request((signal) =>
       supabase.from('entries').select(ENTRY_COLUMNS).gt('ended_at', since).order('started_at').abortSignal(signal),
     ),
@@ -106,6 +113,8 @@ async function doRefresh({ since, sinceDate }: RefreshWindow): Promise<Result<{ 
     request((signal) =>
       supabase.from('coach_notes').select(COACH_NOTE_COLUMNS).order('created_at', { ascending: false }).limit(1).abortSignal(signal),
     ),
+    request((signal) => supabase.from('plan_blocks').select(PLAN_BLOCK_COLUMNS).abortSignal(signal)),
+    request((signal) => supabase.from('plan_skips').select(PLAN_SKIP_COLUMNS).abortSignal(signal)),
   ]);
   if (!entries.ok) return entries;
   if (!categories.ok) return categories;
@@ -117,10 +126,12 @@ async function doRefresh({ since, sinceDate }: RefreshWindow): Promise<Result<{ 
   if (!insights.ok) return insights;
   if (!summaries.ok) return summaries;
   if (!notes.ok) return notes;
+  if (!planBlocks.ok) return planBlocks;
+  if (!planSkips.ok) return planSkips;
 
   const refreshedAt = new Date().toISOString();
   try {
-    await db.transaction('rw', [db.entries, db.categories, db.activities, db.activity_slots, db.activity_targets, db.settings, db.weekly_reviews, db.insights, db.week_summaries, db.coach_notes, db.meta], async () => {
+    await db.transaction('rw', [db.entries, db.categories, db.activities, db.activity_slots, db.activity_targets, db.settings, db.weekly_reviews, db.insights, db.week_summaries, db.coach_notes, db.plan_blocks, db.plan_skips, db.meta], async () => {
       await Promise.all([
         db.entries.clear(),
         db.categories.clear(),
@@ -129,6 +140,7 @@ async function doRefresh({ since, sinceDate }: RefreshWindow): Promise<Result<{ 
         db.activity_targets.clear(),
         db.settings.clear(), db.weekly_reviews.clear(),
         db.insights.clear(), db.week_summaries.clear(), db.coach_notes.clear(),
+        db.plan_blocks.clear(), db.plan_skips.clear(),
       ]);
       await db.entries.bulkPut((entries.data as EntryWithLinks[]).map(toEntryRow));
       await db.categories.bulkPut(categories.data);
@@ -140,6 +152,8 @@ async function doRefresh({ since, sinceDate }: RefreshWindow): Promise<Result<{ 
       await db.insights.bulkPut(insights.data as InsightRow[]);
       await db.week_summaries.bulkPut(summaries.data as SummaryRow[]);
       await db.coach_notes.bulkPut(notes.data as CoachNoteRow[]);
+      await db.plan_blocks.bulkPut(planBlocks.data as PlanBlockRow[]);
+      await db.plan_skips.bulkPut(planSkips.data as PlanSkipRow[]);
       await db.meta.put({ key: REFRESHED_AT, value: refreshedAt });
     });
   } catch {
@@ -153,7 +167,7 @@ async function doRefresh({ since, sinceDate }: RefreshWindow): Promise<Result<{ 
 
 /** Read everything the screens need from the Local copy. */
 export async function readLocalCopy(): Promise<LocalCopy> {
-  const [entries, categories, activities, slots, targets, settings, reviews, insights, summaries, notes, refreshedAt] = await Promise.all([
+  const [entries, categories, activities, slots, targets, settings, reviews, insights, summaries, notes, planBlocks, planSkips, refreshedAt] = await Promise.all([
     db.entries.orderBy('started_at').toArray(),
     db.categories.toArray(),
     db.activities.toArray(),
@@ -164,6 +178,8 @@ export async function readLocalCopy(): Promise<LocalCopy> {
     db.insights.toArray(),
     db.week_summaries.orderBy('week_start').toArray(),
     db.coach_notes.toArray(),
+    db.plan_blocks.toArray(),
+    db.plan_skips.toArray(),
     db.meta.get(REFRESHED_AT),
   ]);
   return {
@@ -172,10 +188,12 @@ export async function readLocalCopy(): Promise<LocalCopy> {
     activities,
     slots,
     targets,
-    settings: settings ? { time_zone: settings.time_zone, quiet_start: settings.quiet_start, quiet_end: settings.quiet_end, nudge_gap_hours: settings.nudge_gap_hours } : null,
+    settings: settings ? { time_zone: settings.time_zone, quiet_start: settings.quiet_start, quiet_end: settings.quiet_end, nudge_gap_hours: settings.nudge_gap_hours, plan_weekdays: settings.plan_weekdays, heads_up_minutes: settings.heads_up_minutes } : null,
     reviews,
     insights: insights.sort((a, b) => a.week_start.localeCompare(b.week_start) || a.rank - b.rank),
     summaries,
+    planBlocks,
+    planSkips,
     coachNote: notes[0] ?? null,
     refreshedAt: (refreshedAt?.value as string | undefined) ?? null,
   };

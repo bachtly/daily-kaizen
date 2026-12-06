@@ -1,7 +1,7 @@
 # Week review
 
 ## What it does
-- The **Week** page shows the current week (Monday 00:00 to now) and lets me browse earlier weeks.
+- The **Week** page opens from the bar-chart **Week review** icon at the top right of the Day view (and from the weekly review push); **‹ Today** goes back. It shows the current week (Monday 00:00 to now) and lets me browse earlier weeks.
 - It shows time per Category, Untagged and Unlogged, time per Activity (see [activities](activities.md)), and time logged per day; a day row opens that day.
 - Suggested categories appear as a card to approve or reject.
 - An **Activity** can have a **weekly target** in hours, optionally narrowed to one Category: `Company A · Deep = 15 h` counts only Company A time tagged Deep; `Lunch · any = 15 h` counts all Lunch time. An Activity can have both an *any* target and Category ones.

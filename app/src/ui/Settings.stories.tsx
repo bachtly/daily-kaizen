@@ -34,3 +34,5 @@ export const CoachNote: Story = {
   },
 };
 export const CoachNoteEmpty: Story = { name: 'What the coach remembers: nothing yet', args: { coachNote: null, onCoachNote: saveNote } };
+export const PlanDefault: Story = { name: 'Plan: Plan days and Heads-up' };
+export const PlanHeadsUpOffSaturdayOn: Story = { name: 'Plan: Heads-up off, Saturday on', args: { planDays: [1, 2, 3, 4, 5, 6], headsUp: 0 } };

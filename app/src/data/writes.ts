@@ -11,7 +11,11 @@ type SetActivityTargetArgs = { p_activity_id: string; p_category_id: string | nu
 
 export type EntryFields = Pick<Tables['entries']['Row'], 'text' | 'started_at' | 'ended_at' | 'time_zone'>;
 export type NewEntry = EntryFields & Pick<Tables['entries']['Row'], 'id' | 'form_opened_at'>;
-export type SettingsPatch = Partial<Pick<Tables['settings']['Row'], 'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'>>;
+export type SettingsPatch = Partial<Pick<Tables['settings']['Row'], 'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours' | 'plan_weekdays' | 'heads_up_minutes'>>;
+export type PlanBlockFields = Pick<Tables['plan_blocks']['Row'], 'text' | 'starts' | 'ends'>;
+export type NewPlanBlock = PlanBlockFields & Pick<Tables['plan_blocks']['Row'], 'id' | 'weekday' | 'on_date'>;
+/** 'day' = only the given date, 'every' = every such weekday. */
+export type PlanScope = 'day' | 'every';
 export type PushSubscriptionInput = Pick<Tables['push_subscriptions']['Row'], 'endpoint' | 'p256dh' | 'auth'>;
 
 /** Injected so this module does not import the Local copy (the caller wires `refresh` and `recordTiming`). */
@@ -131,6 +135,44 @@ export function createWrites({ refresh, recordTiming }: WriteDeps) {
     return confirmed(started, r.ok ? { ok: true as const, data: r.data[0] ?? null } : r);
   }
 
+  // ---- Plan (#128) ----
+  /** Insert a block ignoring a duplicate id, so a resend never makes a second block. */
+  async function addPlanBlock(block: NewPlanBlock) {
+    const started = performance.now();
+    const r = await request((signal) =>
+      supabase.from('plan_blocks').upsert(block, { onConflict: 'id', ignoreDuplicates: true }).abortSignal(signal),
+    );
+    return confirmed(started, r.ok ? { ok: true as const, data: undefined } : r);
+  }
+  const editPlanBlock = (id: string, date: string, fields: PlanBlockFields, scope: PlanScope) =>
+    rpc((signal) =>
+      supabase
+        .rpc('edit_plan_block', { p_id: id, p_date: date, p_text: fields.text, p_starts: fields.starts, p_ends: fields.ends, p_scope: scope })
+        .abortSignal(signal),
+    );
+  const deletePlanBlock = (id: string, date: string, scope: PlanScope) =>
+    rpc((signal) => (supabase.rpc('delete_plan_block', { p_id: id, p_date: date, p_scope: scope }).abortSignal(signal) as unknown as PromiseLike<{ data: Json | null; error: PostgrestLikeError | null; status: number }>));
+
+  /**
+   * Copy the weekly blocks of `fromWeekday` (ISO 1-7) to each of `toWeekdays` as new weekly blocks. Ids are made here
+   * (`newId`), so a retry of the same call is a new copy.
+   */
+  async function copyDay(fromWeekday: number, toWeekdays: number[], blocks: readonly { text: string; starts: string; ends: string; weekday: number | null; on_date: string | null }[], newId: () => string = () => crypto.randomUUID()) {
+    const source = blocks.filter((b) => b.on_date == null && b.weekday === fromWeekday);
+    const rows = toWeekdays.filter((w) => w !== fromWeekday).flatMap((weekday) =>
+      source.map((b) => ({ id: newId(), text: b.text, starts: b.starts, ends: b.ends, weekday, on_date: null })),
+    );
+    if (rows.length === 0) return { ok: true as const, data: undefined };
+    const started = performance.now();
+    const r = await request((signal) =>
+      supabase.from('plan_blocks').upsert(rows, { onConflict: 'id', ignoreDuplicates: true }).abortSignal(signal),
+    );
+    return confirmed(started, r.ok ? { ok: true as const, data: undefined } : r);
+  }
+
+  /** Plan days (ISO 1-7) and the heads-up lead time (0 = Off, 5, 10, 15, 30). Filtered by user_id like every settings write. */
+  const savePlanSettings = (patch: Pick<SettingsPatch, 'plan_weekdays' | 'heads_up_minutes'>) => saveSettings(patch);
+
   // ---- Insights (#80) ----
   /** Make it next week's change (this or last week's card); replaces another accepted card of that week. */
   const acceptInsight = (id: string) => rpc((signal) => supabase.rpc('accept_insight', { p_id: id }).abortSignal(signal));
@@ -197,6 +239,11 @@ export function createWrites({ refresh, recordTiming }: WriteDeps) {
     setCoachNote,
     requestInsights,
     saveSettings,
+    addPlanBlock,
+    editPlanBlock,
+    deletePlanBlock,
+    copyDay,
+    savePlanSettings,
     upsertPushSubscription,
   };
 }

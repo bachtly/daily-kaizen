@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import {
-  Link as RouterLink, Navigate as RouterNavigate, useNavigate as useRouterNavigate,
+  Link as RouterLink, useInRouterContext, Navigate as RouterNavigate, useNavigate as useRouterNavigate,
   type LinkProps, type NavigateOptions, type NavigateProps, type To,
 } from 'react-router';
 
@@ -13,6 +13,8 @@ import {
 
 /** react-router's Link, replacing the history entry unless `replace={false}`. */
 export function Link({ replace = true, ...props }: LinkProps) {
+  // Storybook and the 320 px viewport check render screens outside a router; fall back to a plain anchor there.
+  if (!useInRouterContext()) { const { to, ...a } = props; return <a {...(a as object)} href={typeof to === 'string' ? to : undefined} />; }
   return <RouterLink replace={replace} {...props} />;
 }
 

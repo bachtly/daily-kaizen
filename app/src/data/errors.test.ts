@@ -12,6 +12,12 @@ describe('mapError', () => {
       expect(mapError({ code: '23514', message: msg }, 400)).toBe(k);
     }
   });
+  it('maps the plan check names and the plan_day_off exception', () => {
+    const check = (name: string) => `new row for relation "plan_blocks" violates check constraint "${name}"`;
+    expect(mapError({ code: '23514', message: check('plan_text_empty') }, 400)).toBe('plan_text_empty');
+    expect(mapError({ code: '23514', message: check('plan_end_not_after_start') }, 400)).toBe('plan_end_not_after_start');
+    expect(mapError({ code: 'P0001', message: 'plan_day_off' }, 400)).toBe('plan_day_off');
+  });
   it('maps a raised message equal to the key', () => {
     expect(mapError({ code: 'P0001', message: 'category_not_active' }, 400)).toBe('category_not_active');
   });
