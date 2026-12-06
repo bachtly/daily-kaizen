@@ -400,6 +400,67 @@ export type Database = {
         };
         Relationships: [];
       };
+      plan_blocks: {
+        Row: {
+          created_at: string;
+          ends: string;
+          id: string;
+          on_date: string | null;
+          starts: string;
+          text: string;
+          user_id: string;
+          weekday: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          ends: string;
+          id?: string;
+          on_date?: string | null;
+          starts: string;
+          text: string;
+          user_id?: string;
+          weekday?: number | null;
+        };
+        Update: {
+          created_at?: string;
+          ends?: string;
+          id?: string;
+          on_date?: string | null;
+          starts?: string;
+          text?: string;
+          user_id?: string;
+          weekday?: number | null;
+        };
+        Relationships: [];
+      };
+      plan_skips: {
+        Row: {
+          block_id: string;
+          on_date: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          block_id: string;
+          on_date: string;
+          user_id?: string;
+        };
+        Update: {
+          block_id?: string;
+          on_date?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "plan_skips_block_id_fkey";
+            columns: ["block_id"];
+            isOneToOne: false;
+            referencedRelation: "plan_blocks";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       push_subscriptions: {
         Row: {
           auth: string;
@@ -427,7 +488,9 @@ export type Database = {
       };
       settings: {
         Row: {
+          heads_up_minutes: number;
           nudge_gap_hours: number;
+          plan_weekdays: number[];
           quiet_end: string;
           quiet_start: string;
           time_zone: string | null;
@@ -435,14 +498,18 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          heads_up_minutes?: number;
           nudge_gap_hours?: number;
+          plan_weekdays?: number[];
           quiet_end?: string;
           quiet_start?: string;
           time_zone?: string | null;
           user_id?: string;
         };
         Update: {
+          heads_up_minutes?: number;
           nudge_gap_hours?: number;
+          plan_weekdays?: number[];
           quiet_end?: string;
           quiet_start?: string;
           time_zone?: string | null;
@@ -562,7 +629,22 @@ export type Database = {
         };
       };
       cut_long_activity_names: { Args: Record<PropertyKey, never>; Returns: undefined };
+      delete_plan_block: {
+        Args: { p_date: string; p_id: string; p_scope: string };
+        Returns: undefined;
+      };
       dismiss_insight: { Args: { p_id: string; p_reason?: string }; Returns: Json };
+      edit_plan_block: {
+        Args: {
+          p_date: string;
+          p_ends: string;
+          p_id: string;
+          p_scope: string;
+          p_starts: string;
+          p_text: string;
+        };
+        Returns: Json;
+      };
       entry_json: { Args: { p_entry_id: string; p_user_id: string }; Returns: Json };
       insight_json: { Args: { p_id: string; p_user_id: string }; Returns: Json };
       keep_change: { Args: { p_id: string }; Returns: Json };
@@ -675,7 +757,7 @@ export type Database = {
       activity_status: "active" | "merged";
       category_status: "active" | "suggested" | "rejected";
       insight_status: "new" | "accepted" | "dismissed";
-      notification_kind: "nudge" | "review_reminder";
+      notification_kind: "nudge" | "review_reminder" | "heads_up";
       tag_source: "ai" | "me";
     };
     CompositeTypes: {
@@ -795,7 +877,7 @@ export const Constants = {
       activity_status: ["active", "merged"],
       category_status: ["active", "suggested", "rejected"],
       insight_status: ["new", "accepted", "dismissed"],
-      notification_kind: ["nudge", "review_reminder"],
+      notification_kind: ["nudge", "review_reminder", "heads_up"],
       tag_source: ["ai", "me"],
     },
   },

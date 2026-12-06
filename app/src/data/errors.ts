@@ -23,6 +23,12 @@ export const VALIDATION_KEYS = [
   'reason_too_long',
   'change_not_running',
   'note_too_long',
+  'plan_text_empty',
+  'plan_end_not_after_start',
+  'plan_day_off',
+  'plan_block_not_found',
+  'heads_up_out_of_range',
+  'plan_weekdays_invalid',
 ] as const;
 
 export type ValidationKey = (typeof VALIDATION_KEYS)[number];
