@@ -10,6 +10,7 @@ import { SettingsScreen } from './ui/SettingsScreen';
 import { SignInScreen } from './ui/SignInScreen';
 import { writes } from './ui/liveWrites';
 import { RequireSession } from './ui/useSession';
+import { WeekPlanScreen } from './ui/WeekPlanScreen';
 import { WeekScreen } from './ui/WeekScreen';
 
 /** What the Local copy holds: from the previous Monday 00:00 (device time zone). */
@@ -55,6 +56,7 @@ export const routes: RouteObject[] = [
       { path: '/week', element: <WeekScreen /> },
       { path: '/week/:monday', element: <WeekScreen isCurrentWeek={false} /> },
       { path: '/plan', element: <PlanScreen /> },
+      { path: '/plan/week', element: <WeekPlanScreen /> },
       { path: '/plan/:date', element: <PlanScreen /> },
       { path: '/settings', element: <SettingsScreen /> },
     ],

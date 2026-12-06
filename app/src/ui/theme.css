@@ -485,3 +485,10 @@ input.text[aria-invalid="true"], select.text[aria-invalid="true"] { border-color
 .add-row { display: block; width: 100%; text-align: center; margin-top: 8px; font-weight: 600; }
 
 .secondary { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* Week plan: one button per Plan day */
+.day-tabs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; margin: 14px 0 12px; }
+.day-tabs button {
+  min-height: 44px; border: 0; border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 15px; cursor: pointer;
+}
+.day-tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-text); font-weight: 600; }
