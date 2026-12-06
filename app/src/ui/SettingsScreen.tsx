@@ -11,6 +11,7 @@ import { deviceZone, writes } from './liveWrites';
 import { CoachNoteSection } from './CoachNote';
 import { PushStatus } from './PushStatus';
 import { NudgeGapField } from './NudgeGapField';
+import { PlanSettingsFields } from './PlanSettingsFields';
 import { QuietHoursFields } from './QuietHoursFields';
 import { useLogNow } from './LogNow';
 import { ConnectionBanner, Phone, type Connection } from './Phone';
@@ -24,7 +25,7 @@ export type SettingsViewProps = {
   connection?: Connection;
   push?: PushState;
   /** Parts still being read: each shows a Skeleton, never a default as if it were real. */
-  loading?: { push?: boolean; hours?: boolean; nudge?: boolean; speed?: boolean };
+  loading?: { push?: boolean; hours?: boolean; nudge?: boolean; speed?: boolean; plan?: boolean };
   /** Time of the last Local copy refresh, for the offline banner. */
   refreshedAt?: string | null;
   pushBusy?: boolean;
@@ -36,6 +37,8 @@ export type SettingsViewProps = {
   nudgeHours?: number;
   /** The Server refused the gap (`nudge_gap_out_of_range`). */
   nudgeError?: boolean;
+  planDays?: number[];
+  headsUp?: number;
   saving?: boolean;
   saved?: boolean;
   /** Message under Save after a failed save. */
@@ -50,6 +53,8 @@ export type SettingsViewProps = {
   onQuietStart?: (v: string) => void;
   onQuietEnd?: (v: string) => void;
   onNudgeHours?: (v: number) => void;
+  onPlanDays?: (v: number[]) => void;
+  onHeadsUp?: (v: number) => void;
   onSave?: () => void;
   onSignOut?: () => void;
   /** The coach note (#80); the section is shown when `onCoachNote` is given. */
@@ -66,8 +71,8 @@ const ms = (v: number | null | undefined) => (v == null ? '–' : `${v} ms`);
 
 /** Settings: push on/off (AC-6.2), Quiet hours (AC-6.3), the Nudge gap (AC-6.1), Diagnostics and Sign out. */
 export function SettingsView({
-  connection = 'online', push = 'off', loading = {}, refreshedAt, pushBusy, pushProblem, quietStart = '23:00', quietEnd = '07:00', quietError, nudgeHours = 3, nudgeError,
-  saving, saved, saveProblem, saveP95, refreshP95, signingOut, signOutProblem, onTurnOn, onQuietStart = () => {}, onQuietEnd = () => {}, onNudgeHours = () => {}, onSave, onSignOut,
+  connection = 'online', push = 'off', loading = {}, refreshedAt, pushBusy, pushProblem, quietStart = '23:00', quietEnd = '07:00', quietError, nudgeHours = 3, nudgeError, planDays = [1, 2, 3, 4, 5], headsUp = 10,
+  saving, saved, saveProblem, saveP95, refreshP95, signingOut, signOutProblem, onTurnOn, onQuietStart = () => {}, onQuietEnd = () => {}, onNudgeHours = () => {}, onPlanDays = () => {}, onHeadsUp = () => {}, onSave, onSignOut,
   coachNote = null, coachNoteUpdated, onCoachNote, fab, sheet,
 }: SettingsViewProps) {
   const online = connection !== 'offline';
@@ -92,7 +97,13 @@ export function SettingsView({
         <NudgeGapField loading={loading.nudge} hours={nudgeHours} error={nudgeError ? 'Choose 1 to 12 hours.' : undefined} disabled={saving} onChange={onNudgeHours} />
       </section>
 
-      <button className="primary" onClick={onSave} disabled={saving || loading.hours || loading.nudge || !!error || !online}>{saving ? 'Saving…' : 'Save'}</button>
+      <section className="panel" aria-labelledby="plan-h">
+        <h2 id="plan-h">Plan</h2>
+        <PlanSettingsFields loading={loading.plan} days={planDays} lead={headsUp} disabled={saving || !online} onDays={onPlanDays} onLead={onHeadsUp} />
+        {!online && <p className="note">Needs a connection.</p>}
+      </section>
+
+      <button className="primary" onClick={onSave} disabled={saving || loading.hours || loading.nudge || loading.plan || !!error || !online}>{saving ? 'Saving…' : 'Save'}</button>
       {!online && <p className="note">Saving needs a connection.</p>}
       {saveProblem && <p className="error" role="alert">{saveProblem}</p>}
       <p className="status" aria-live="polite">{saved ? 'Saved.' : ''}</p>
@@ -140,6 +151,10 @@ export function SettingsScreen() {
   const end = endEdit ?? (copy.settings ? hhmm(copy.settings.quiet_end) : '07:00');
   const [nudgeEdit, setNudgeEdit] = useState<number>();
   const nudge = nudgeEdit ?? copy.settings?.nudge_gap_hours ?? 3;
+  const [daysEdit, setDaysEdit] = useState<number[]>();
+  const [leadEdit, setLeadEdit] = useState<number>();
+  const planDays = daysEdit ?? copy.settings?.plan_weekdays ?? [1, 2, 3, 4, 5];
+  const headsUp = leadEdit ?? copy.settings?.heads_up_minutes ?? 10;
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveProblem, setSaveProblem] = useState<string>();
@@ -190,7 +205,7 @@ export function SettingsScreen() {
     setSaveProblem(undefined);
     setServerRefused(false);
     setNudgeRefused(false);
-    const r = await writes.saveSettings({ quiet_start: start, quiet_end: end, nudge_gap_hours: nudge });
+    const r = await writes.saveSettings({ quiet_start: start, quiet_end: end, nudge_gap_hours: nudge, plan_weekdays: planDays, heads_up_minutes: headsUp });
     setSaving(false);
     if (r.ok) { setSaved(true); setSignedOut(false); void loadSpeed(); return; }
     if (r.error === 'session_lost') setSignedOut(true);
@@ -211,14 +226,16 @@ export function SettingsScreen() {
   return (
     <SettingsView
       connection={signedOut ? 'signed-out' : online ? 'online' : 'offline'}
-      push={push ?? 'off'} loading={{ push: !push, hours: !ready || !copy.settings, nudge: !ready || !copy.settings, speed: !speed }}
+      push={push ?? 'off'} loading={{ push: !push, hours: !ready || !copy.settings, nudge: !ready || !copy.settings, plan: !ready || !copy.settings, speed: !speed }}
       refreshedAt={copy.refreshedAt ? clockTime(Date.parse(copy.refreshedAt), deviceZone()) : null} pushBusy={pushBusy} pushProblem={pushProblem}
-      quietStart={start} quietEnd={end} quietError={serverRefused} nudgeHours={nudge} nudgeError={nudgeRefused} saving={saving} saved={saved} saveProblem={saveProblem}
+      quietStart={start} quietEnd={end} quietError={serverRefused} nudgeHours={nudge} nudgeError={nudgeRefused} planDays={planDays} headsUp={headsUp} saving={saving} saved={saved} saveProblem={saveProblem}
       saveP95={speed?.save} refreshP95={speed?.refresh} signingOut={signingOut} signOutProblem={signOutProblem}
       onTurnOn={() => void turnOn()}
       onQuietStart={(v) => { setStartEdit(v); setSaved(false); setServerRefused(false); }}
       onQuietEnd={(v) => { setEndEdit(v); setSaved(false); setServerRefused(false); }}
       onNudgeHours={(v) => { setNudgeEdit(v); setSaved(false); setNudgeRefused(false); }}
+      onPlanDays={(v) => { setDaysEdit(v); setSaved(false); }}
+      onHeadsUp={(v) => { setLeadEdit(v); setSaved(false); }}
       onSave={() => void save()}
       onSignOut={() => void leave()}
       coachNote={copy.coachNote ?? null}

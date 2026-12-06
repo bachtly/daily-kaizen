@@ -429,3 +429,17 @@ input.text[aria-invalid="true"], select.text[aria-invalid="true"] { border-color
 .coach-note { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 8px; }
 .coach-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
 #coach-h ~ label textarea { width: 100%; min-height: 120px; padding: 10px 14px; text-align: left; font-size: 15px; resize: vertical; }
+
+/* Settings: Plan panel (Plan days toggles, Heads-up segmented control) */
+.segmented { display: flex; gap: 4px; margin-top: 8px; }
+.segmented button, .day-toggles button {
+  flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+  font: inherit; font-size: 15px; cursor: pointer;
+}
+.segmented button[aria-checked="true"], .day-toggles button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+.segmented button:disabled, .day-toggles button:disabled { opacity: 0.5; cursor: default; }
+.day-toggles { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+.day-toggles button { padding: 0; font-size: 14px; }
+.panel .label { font-size: 15px; font-weight: 600; margin: 14px 0 0; }
+.panel .label:first-of-type { margin-top: 4px; }
+.panel .hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }

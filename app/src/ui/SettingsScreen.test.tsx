@@ -41,7 +41,7 @@ describe('SettingsView', () => {
   it('shows when the offline data is from, and no Off or button while push is being checked', () => {
     const { rerender } = render(<MemoryRouter><SettingsView connection="offline" refreshedAt="14:02" loading={{ push: true }} /></MemoryRouter>);
     expect(screen.getByText(/Showing data from 14:02/)).toBeTruthy();
-    expect(screen.queryByText('Off')).toBeNull();
+    expect(screen.queryByText('Off', { selector: 'strong' })).toBeNull();
     expect(screen.queryByText('Turn on notifications')).toBeNull();
     rerender(<MemoryRouter><SettingsView connection="offline" refreshedAt="14:02" push="off" /></MemoryRouter>);
     expect((screen.getByText('Turn on notifications') as HTMLButtonElement).disabled).toBe(true);
@@ -56,7 +56,7 @@ describe('SettingsScreen loading', () => {
     openPush.mockReturnValue(new Promise((r) => { resolvePush = r; }));
     mount();
     expect(document.querySelector('main')?.getAttribute('aria-busy')).toBe('true');
-    expect(screen.queryByText('Off')).toBeNull();
+    expect(screen.queryByText('Off', { selector: 'strong' })).toBeNull();
     expect(screen.queryByText('Turn on notifications')).toBeNull();
     expect(screen.queryByLabelText('From')).toBeNull();
     expect(screen.queryByLabelText('Remind me after')).toBeNull();
@@ -141,7 +141,7 @@ describe('SettingsScreen', () => {
     fireEvent.click(screen.getByText('Save'));
     await screen.findByText('Saving…');
     expect(screen.queryByText('Saved.')).toBeNull();
-    expect(saveSettings).toHaveBeenCalledWith({ quiet_start: '22:00', quiet_end: '07:00', nudge_gap_hours: 3 });
+    expect(saveSettings).toHaveBeenCalledWith({ quiet_start: '22:00', quiet_end: '07:00', nudge_gap_hours: 3, plan_weekdays: [1, 2, 3, 4, 5], heads_up_minutes: 10 });
     done({ ok: true, data: null });
     await screen.findByText('Saved.');
   });
@@ -185,7 +185,7 @@ describe('Nudge gap and Diagnostics', () => {
     fireEvent.change(gap(), { target: { value: '8' } });
     fireEvent.click(screen.getByText('Save'));
     await screen.findByText('Saved.');
-    expect(saveSettings).toHaveBeenCalledWith({ quiet_start: '22:00', quiet_end: '06:30', nudge_gap_hours: 8 });
+    expect(saveSettings).toHaveBeenCalledWith({ quiet_start: '22:00', quiet_end: '06:30', nudge_gap_hours: 8, plan_weekdays: [1, 2, 3, 4, 5], heads_up_minutes: 10 });
   });
   it('shows the Server refusal under the field', async () => {
     mount();
@@ -253,5 +253,26 @@ describe('Sign out', () => {
     expect((screen.getByText('Sign out') as HTMLButtonElement).disabled).toBe(true);
     expect(screen.getByText('Signing out needs a connection.')).toBeTruthy();
     online.mockRestore();
+  });
+});
+
+describe('Plan panel', () => {
+  it('shows the defaults, saves a toggled day and Off', async () => {
+    saveSettings.mockResolvedValue({ ok: true, data: null });
+    mount();
+    await loaded();
+    expect(screen.getByRole('button', { name: 'Mon' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Sat' }).getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getByRole('radio', { name: '10m' }).getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: 'Sat' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Off' }));
+    fireEvent.click(screen.getByText('Save'));
+    await waitFor(() => expect(saveSettings).toHaveBeenCalledWith(expect.objectContaining({ plan_weekdays: [1, 2, 3, 4, 5, 6], heads_up_minutes: 0 })));
+  });
+
+  it('is disabled offline with a note', () => {
+    render(<MemoryRouter><SettingsView connection="offline" /></MemoryRouter>);
+    expect((screen.getByRole('button', { name: 'Mon' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getAllByText('Needs a connection.').length).toBeGreaterThan(0);
   });
 });
