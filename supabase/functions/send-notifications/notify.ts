@@ -5,7 +5,7 @@ import {
   type PushMessage,
   pushToUser,
 } from "../_shared/push.ts";
-import type { ClaimedNotification, NotifyDb } from "./types.ts";
+import type { ClaimedNotification, HeadsUpInfo, NotifyDb } from "./types.ts";
 
 export interface NotifyDeps {
   db: NotifyDb;
@@ -18,6 +18,7 @@ export interface NotifyDeps {
 export interface Counts {
   nudges: number;
   review_reminders: number;
+  heads_ups: number;
 }
 
 /** "14:10" in the given time zone; null when `about` or the zone can't be parsed. */
@@ -46,6 +47,15 @@ function nudgeMessage(time: string | null): PushMessage {
   };
 }
 
+/** "Design doc" / "09:00–11:00 · in 10 min", opening /plan. */
+export function headsUpMessage(i: HeadsUpInfo): PushMessage {
+  return {
+    title: i.text,
+    body: `${i.starts.slice(0, 5)}–${i.ends.slice(0, 5)} · in ${i.minutes} min`,
+    path: "/plan",
+  };
+}
+
 const REVIEW_PUSH: PushMessage = {
   title: "Weekly review",
   body: "Your week is ready. See where your time went.",
@@ -60,7 +70,7 @@ export async function sendClaimed(
   rows: ClaimedNotification[],
   d: NotifyDeps,
 ): Promise<Counts> {
-  const counts: Counts = { nudges: 0, review_reminders: 0 };
+  const counts: Counts = { nudges: 0, review_reminders: 0, heads_ups: 0 };
   for (const row of rows) {
     try {
       if (row.kind === "nudge") {
@@ -73,6 +83,17 @@ export async function sendClaimed(
           d.pushDeps,
         );
         if (n > 0) counts.nudges++;
+      } else if (row.kind === "heads_up") {
+        const info = await d.db.getHeadsUp(row.user_id, row.about.split("/")[0]);
+        if (!info) continue;
+        const n = await pushToUser(
+          d.db,
+          row.user_id,
+          headsUpMessage(info),
+          d.push,
+          d.pushDeps,
+        );
+        if (n > 0) counts.heads_ups++;
       } else {
         try {
           await pushToUser(d.db, row.user_id, REVIEW_PUSH, d.push, d.pushDeps);
