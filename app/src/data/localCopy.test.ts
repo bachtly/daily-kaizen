@@ -49,7 +49,7 @@ beforeEach(async () => {
 });
 
 describe('refresh', () => {
-  it('reads ten sources and replaces the copy with refreshed_at', async () => {
+  it('reads twelve sources and replaces the copy with refreshed_at', async () => {
     replies.entries = ok([
       { ...entry('a'), entry_activities: [{ activity_id: 'z', created_at: '2026-11-03T02:00:02Z' }, { activity_id: 'y', created_at: '2026-11-03T02:00:01Z' }] },
       { ...entry('b'), entry_activities: [] },
@@ -62,7 +62,7 @@ describe('refresh', () => {
     replies.weekly_reviews = ok([{ week_start: '2026-11-02', next_change: 'No games' }]);
     const r = await refresh(window);
     expect(r.ok).toBe(true);
-    expect(calls.map((c) => c.table).sort()).toEqual(['activities', 'activity_slots', 'activity_targets', 'categories', 'coach_notes', 'entries', 'insights', 'settings', 'week_summaries', 'weekly_reviews']);
+    expect(calls.map((c) => c.table).sort()).toEqual(['activities', 'activity_slots', 'activity_targets', 'categories', 'coach_notes', 'entries', 'insights', 'plan_blocks', 'plan_skips', 'settings', 'week_summaries', 'weekly_reviews']);
     const entryOps = calls.find((c) => c.table === 'entries')!.ops;
     expect(entryOps).toContainEqual(['gt', ['ended_at', window.since]]);
     expect(calls.find((c) => c.table === 'weekly_reviews')!.ops).toContainEqual(['gte', ['week_start', '2026-11-02']]);
@@ -140,6 +140,31 @@ describe('refresh', () => {
 
   it('has no Local copy before the first refresh', async () => {
     expect((await readLocalCopy()).refreshedAt).toBeNull();
+  });
+});
+
+describe('Plan in the Local copy (#128)', () => {
+  const block = { id: 'p1', text: 'Deep work', starts: '09:00:00', ends: '11:00:00', weekday: 1, on_date: null };
+  it('stores blocks, skips and the plan settings, and tells mounted screens to re-read', async () => {
+    replies.plan_blocks = ok([block]);
+    replies.plan_skips = ok([{ block_id: 'p1', on_date: '2026-11-30' }]);
+    replies.settings = ok([{ time_zone: 'UTC', quiet_start: '22:00', quiet_end: '07:00', nudge_gap_hours: 3, plan_weekdays: [1, 2], heads_up_minutes: 15 }]);
+    const { onCopyChanged } = await import('./copyChanged');
+    let seen: Awaited<ReturnType<typeof readLocalCopy>> | null = null;
+    const off = onCopyChanged(() => void readLocalCopy().then((c) => (seen = c)));
+    expect((await refresh(window)).ok).toBe(true);
+    off();
+    await vi.waitFor(() => expect(seen).not.toBeNull());
+    expect(seen!.planBlocks).toEqual([block]);
+    expect(seen!.planSkips).toEqual([{ block_id: 'p1', on_date: '2026-11-30' }]);
+    expect(seen!.settings).toMatchObject({ plan_weekdays: [1, 2], heads_up_minutes: 15 });
+  });
+  it('keeps the old copy when a Plan read fails', async () => {
+    replies.plan_blocks = ok([block]);
+    await refresh(window);
+    replies.plan_skips = { data: null, error: { message: 'x' }, status: 500 };
+    expect((await refresh(window)).ok).toBe(false);
+    expect((await readLocalCopy()).planBlocks).toEqual([block]);
   });
 });
 

@@ -8,12 +8,14 @@ export const ENTRY_COLUMNS =
   'id, text, started_at, ended_at, time_zone, category_id, tag_source, activity_source, suggested_category_id, tagging_gave_up_at, created_at, entry_activities(activity_id, created_at)' as const;
 export const CATEGORY_COLUMNS = 'id, name, description, status' as const;
 export const ACTIVITY_COLUMNS = 'id, name, status, merged_into_id' as const;
-export const SETTINGS_COLUMNS = 'time_zone, quiet_start, quiet_end, nudge_gap_hours' as const;
+export const SETTINGS_COLUMNS = 'time_zone, quiet_start, quiet_end, nudge_gap_hours, plan_weekdays, heads_up_minutes' as const;
 export const REVIEW_COLUMNS = 'week_start, next_change' as const;
 export const TARGET_COLUMNS = 'id, activity_id, category_id, minutes' as const;
 export const INSIGHT_COLUMNS =
   'id, week_start, kind, subject_key, rank, facts, entry_ids, finding, detail, try_this, text_source, may_not_apply, evidence, status, dismiss_reason, acted_at, active_until, result, generated_at' as const;
 export const SUMMARY_COLUMNS = 'week_start, facts' as const;
+export const PLAN_BLOCK_COLUMNS = 'id, text, starts, ends, weekday, on_date' as const;
+export const PLAN_SKIP_COLUMNS = 'block_id, on_date' as const;
 export const COACH_NOTE_COLUMNS = 'id, body, source, created_at' as const;
 
 export type EntryRow = Pick<
@@ -49,7 +51,13 @@ export type CategoryRow = Pick<Tables['categories']['Row'], 'id' | 'name' | 'des
 export type ActivityRow = Pick<Tables['activities']['Row'], 'id' | 'name' | 'status' | 'merged_into_id'>;
 /** One `activity_slots()` row: Entries with an Activity at a weekday (0 = Sunday) and hour over 12 weeks. */
 export type SlotRow = Database['public']['Functions']['activity_slots']['Returns'][number];
-export type SettingsRow = Pick<Tables['settings']['Row'], 'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'>;
+export type SettingsRow = Pick<Tables['settings']['Row'], 'time_zone' | 'quiet_start' | 'quiet_end' | 'nudge_gap_hours'> &
+  // Optional until every fixture carries them; a refresh always stores them.
+  Partial<Pick<Tables['settings']['Row'], 'plan_weekdays' | 'heads_up_minutes'>>;
+/** A Plan block: weekly (`weekday` ISO 1-7) or for one date (`on_date`); `starts`/`ends` are wall-clock times. */
+export type PlanBlockRow = Pick<Tables['plan_blocks']['Row'], 'id' | 'text' | 'starts' | 'ends' | 'weekday' | 'on_date'>;
+/** A weekly block hidden on one date. */
+export type PlanSkipRow = Pick<Tables['plan_skips']['Row'], 'block_id' | 'on_date'>;
 export type ReviewRow = Pick<Tables['weekly_reviews']['Row'], 'week_start'> & Partial<Pick<Tables['weekly_reviews']['Row'], 'next_change'>>;
 /** A weekly target (minutes) for an Activity; `category_id` null = any Category. */
 export type TargetRow = Pick<Tables['activity_targets']['Row'], 'id' | 'activity_id' | 'category_id' | 'minutes'>;
@@ -97,6 +105,8 @@ export class LocalDb extends Dexie {
   insights!: EntityTable<InsightRow, 'id'>;
   week_summaries!: EntityTable<SummaryRow, 'week_start'>;
   coach_notes!: EntityTable<CoachNoteRow, 'id'>;
+  plan_blocks!: EntityTable<PlanBlockRow, 'id'>;
+  plan_skips!: Table<PlanSkipRow, [string, string]>;
   meta!: EntityTable<MetaRow, 'key'>;
 
   constructor(name = 'daily-kaizen') {
@@ -122,6 +132,11 @@ export class LocalDb extends Dexie {
       insights: 'id, week_start',
       week_summaries: 'week_start',
       coach_notes: 'id',
+    });
+    // v5: the Plan (#128): blocks and the dates a weekly block is skipped
+    this.version(5).stores({
+      plan_blocks: 'id',
+      plan_skips: '[block_id+on_date]',
     });
   }
 }
