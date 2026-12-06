@@ -127,19 +127,20 @@ export function PlanView({
               return (
                 <div key={b.id} className={cls}>
                   <button
-                    className="what" disabled={!online} aria-label={`Edit ${b.text}, ${when}${online ? '' : '. Needs a connection.'}`}
+                    className="what" disabled={!online}
                     onClick={(e) => setSheet({ id: b.id, opener: e.currentTarget })}
                   >
-                    <span className="kind">Planned{b.on_date ? ' · only this day' : ''}</span>
-                    <span className="text">{b.text}</span>
-                    <span className="when">{when}</span>
+                    <span className="sr-only">Edit</span>{' '}
+                    <span className="kind">Planned{b.on_date ? ' · only this day' : ''}</span>{' '}
+                    <span className="text">{b.text}</span>{' '}
+                    <span className="when">{when}</span>{' '}
                     {next?.id === b.id && <span className="plan-badge">Next · in {mins} min</span>}
                     {missed && <span className="plan-badge quiet">Not logged</span>}
                   </button>
                   {missed && (
                     <button
                       className="link" disabled={!online || logging === b.id}
-                      aria-label={`Log ${b.text} ${when} as planned`} onClick={() => void logAsPlanned(b)}
+                      aria-label={`Log as planned: ${b.text} ${when}`} onClick={() => void logAsPlanned(b)}
                     >{logging === b.id ? 'Logging…' : 'Log as planned'}</button>
                   )}
                 </div>

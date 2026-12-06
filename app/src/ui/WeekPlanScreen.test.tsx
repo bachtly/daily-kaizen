@@ -31,7 +31,7 @@ describe('WeekPlanView', () => {
 
   it('lists the weekly blocks of the selected day only', () => {
     mount();
-    expect(screen.getByLabelText('Edit Standup, every Monday 09:00–09:30')).toBeTruthy();
+    expect(screen.getByLabelText('Edit Standup 09:00–09:30, every Monday')).toBeTruthy();
     expect(screen.queryByText('Once')).toBeNull();
     fireEvent.click(screen.getByRole('tab', { name: 'Tue' }));
     expect(screen.getByText('No plan for Tuesday.')).toBeTruthy();

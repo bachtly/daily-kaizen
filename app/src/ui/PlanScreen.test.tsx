@@ -34,12 +34,12 @@ afterEach(cleanup);
 describe('PlanView', () => {
   it('marks done, missed and next blocks', () => {
     mount();
-    const done = screen.getByLabelText('Edit Standup, 09:00–09:30').closest('.plan-row')!;
+    const done = screen.getByRole('button', { name: /^Edit Planned Standup 09:00–09:30/ }).closest('.plan-row')!;
     expect(done.className).toContain('done');
     expect(screen.queryByLabelText('Log Standup 09:00–09:30 as planned')).toBeNull();
     expect(screen.getByText('Next · in 10 min')).toBeTruthy();
-    expect(screen.getByLabelText('Edit Review, 10:30–11:00').closest('.plan-row')!.className).toContain('next');
-    expect(screen.getByLabelText('Edit Later, 14:00–15:00').closest('.plan-row')!.className).toBe('plan-row');
+    expect(screen.getByRole('button', { name: /^Edit Planned Review 10:30–11:00/ }).closest('.plan-row')!.className).toContain('next');
+    expect(screen.getByRole('button', { name: /^Edit Planned Later 14:00–15:00/ }).closest('.plan-row')!.className).toBe('plan-row');
   });
 
   it('AC11: Log as planned writes the Entry from the block in one tap', async () => {
@@ -61,7 +61,7 @@ describe('PlanView', () => {
 
   it('AC12: a future date can be planned but offers no Log as planned', () => {
     mount({ date: '2026-12-07', blocks: [block('a', 'Standup', '08:00:00', '08:30:00')], entries: [] });
-    expect(screen.getByLabelText('Edit Standup, 08:00–08:30')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Edit Planned Standup 08:00–08:30/ })).toBeTruthy();
     expect(screen.queryByText('Log as planned')).toBeNull();
     expect(screen.queryByText('Not logged')).toBeNull();
     expect(screen.queryByText(/^Next/)).toBeNull();
@@ -69,7 +69,7 @@ describe('PlanView', () => {
 
   it('AC13: offline shows the plan from the Local copy and edits need a connection', () => {
     mount({ connection: 'offline' });
-    const edit = screen.getByLabelText('Edit Later, 14:00–15:00. Needs a connection.') as HTMLButtonElement;
+    const edit = screen.getByRole('button', { name: /^Edit Planned Later 14:00–15:00/ }) as HTMLButtonElement;
     expect(edit.disabled).toBe(true);
     expect((screen.getByText('Needs a connection') as HTMLButtonElement).disabled).toBe(true);
   });
@@ -84,7 +84,7 @@ describe('PlanView', () => {
 
   it('opens a block to edit and picks a day from the strip', () => {
     const { onPickDay } = mount();
-    fireEvent.click(screen.getByLabelText('Edit Later, 14:00–15:00'));
+    fireEvent.click(screen.getByRole('button', { name: /^Edit Planned Later 14:00–15:00/ }));
     expect(screen.getByText('Edit block')).toBeTruthy();
     fireEvent.click(screen.getByText('Cancel'));
     fireEvent.click(screen.getByText('1', { selector: 'b' }).closest('button')!);

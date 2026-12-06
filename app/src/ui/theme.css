@@ -279,7 +279,7 @@ input.text[aria-invalid="true"], select.text[aria-invalid="true"] { border-color
 .sheet-sub { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
 
 /* Day view */
-.day-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.day-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .day-head h1 { margin: 4px 0 2px; }
 .day-head .sub { font-size: 14px; color: var(--muted); margin: 0; }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 15px; font-weight: 600; text-decoration: none; }

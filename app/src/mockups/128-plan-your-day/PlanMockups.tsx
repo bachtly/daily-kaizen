@@ -69,15 +69,16 @@ function PlanRow({ block, state, now, logAsPlanned }: { block: PlanBlock; state:
   const cls = state === 'missed' ? 'plan-row missed' : state === 'done' ? 'plan-row done' : state === 'next' ? 'plan-row next' : 'plan-row';
   return (
     <div className={cls}>
-      <button className="what" aria-label={`Edit planned ${block.text}, ${block.start}–${block.end}`}>
-        <span className="kind">Planned{block.repeats === 'date' ? ' · only today' : ''}</span>
-        <span className="text">{block.text}</span>
-        <span className="when">{block.start}–{block.end}</span>
+      <button className="what">
+        <span className="sr-only">Edit</span>{' '}
+        <span className="kind">Planned{block.repeats === 'date' ? ' · only today' : ''}</span>{' '}
+        <span className="text">{block.text}</span>{' '}
+        <span className="when">{block.start}–{block.end}</span>{" "}
         {state === 'next' && <span className="plan-badge">Next · {untilLabel(block.start, now)}</span>}
         {state === 'missed' && <span className="plan-badge quiet">Not logged</span>}
       </button>
       {state === 'missed' && logAsPlanned
-        ? <button className="link" aria-label={`Log ${block.text} ${block.start}–${block.end} as planned`}>Log as planned</button>
+        ? <button className="link" aria-label={`Log as planned: ${block.text} ${block.start}–${block.end}`}>Log as planned</button>
         : state !== 'done' && <Bell />}
     </div>
   );
@@ -229,8 +230,8 @@ export function WeekPlan({ day, blocks, days = defaultPlanDays, overlay }: {
           </div>
         ) : weekly.map((b) => (
           <div key={b.id} className="plan-row">
-            <button className="what" aria-label={`Edit ${b.text}, every ${day} ${b.start}–${b.end}`}>
-              <span className="text">{b.text}</span>
+            <button className="what" aria-label={`Edit ${b.text} ${b.start}–${b.end}, every ${day}`}>
+              <span className="text">{b.text}</span>{' '}
               <span className="when">{b.start}–{b.end}</span>
             </button>
             <Bell />
@@ -348,7 +349,7 @@ export function HeadsUpPush({ title = 'Standup in 10 min', body = '10:45–11:00
       <div className="lock">
         <p className="clock">10:35</p>
         <p className="date">Monday 30 November</p>
-        <button className="push" aria-label={`Notification from daily-kaizen: ${title}. ${body}. Opens today`}>
+        <button className="push">
           <span className="icon" aria-hidden="true">K</span>
           <span className="title">{title}</span>
           <span className="ago">now</span>

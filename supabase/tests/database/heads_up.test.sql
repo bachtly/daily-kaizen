@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(11);
+select plan(10);
 
 insert into auth.users (id) values ('00000000-0000-0000-0000-0000000000a1');
 select seed_account('00000000-0000-0000-0000-0000000000a1');

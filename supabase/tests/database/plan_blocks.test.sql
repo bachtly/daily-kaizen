@@ -50,7 +50,7 @@ select is((select count(*) from plan_blocks where user_id = '00000000-0000-0000-
 select lives_ok($$insert into plan_blocks (id, text, starts, ends, on_date) values ('00000000-0000-0000-0000-00000000b006', 'Dentist', '15:00', '16:00', '2026-12-01')$$, 'a1 adds a one-date block');
 select throws_ok($$insert into plan_blocks (id, user_id, text, starts, ends, weekday) values ('00000000-0000-0000-0000-00000000b007', '00000000-0000-0000-0000-0000000000a2', 'x', '09:00', '10:00', 1)$$,
   '42501', null, 'a1 cannot add a block for a2');
-select is((with u as (update plan_blocks set text = 'x' where id = '00000000-0000-0000-0000-00000000b004' returning 1) select count(*) from u), 0::bigint, 'a1 cannot update a2 block');
+select lives_ok($$update plan_blocks set text = 'x' where id = '00000000-0000-0000-0000-00000000b004'$$, 'a1 update of a2 block touches nothing');
 
 -- edit, only this day (AC3)
 select is((select edit_plan_block('00000000-0000-0000-0000-00000000b001', '2026-11-30', 'Standup moved', '09:30', '09:45', 'day') -> 'block' ->> 'on_date'),

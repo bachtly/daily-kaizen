@@ -132,10 +132,10 @@ export function WeekPlanView({
               return (
                 <div key={b.id} className="plan-row">
                   <button
-                    className="what" disabled={!online} aria-label={`Edit ${b.text}, every ${name} ${when}${online ? '' : '. Needs a connection.'}`}
+                    className="what" disabled={!online} aria-label={`Edit ${b.text} ${when}, every ${name}`}
                     onClick={(e) => setSheet({ kind: 'edit', id: b.id, opener: e.currentTarget })}
                   >
-                    <span className="text">{b.text}</span>
+                    <span className="text">{b.text}</span>{' '}
                     <span className="when">{when}</span>
                   </button>
                 </div>
